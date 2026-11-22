@@ -221,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.check:
         print(
-            "Jungle device configuration is out of date. Run tools/sync_jungle.py.",
+            "Jungle device configuration is out of date..",
             file=sys.stderr,
         )
         return 1
