@@ -36,7 +36,9 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
     }
     if (_lastSleepLayoutState != Settings.useSleepTimeLayout()) {
       if (Log has :debug) {
-        Log.debug("sleep / wake time event triggered (and not in legacy BIP mode)");
+        Log.debug(
+          "sleep / wake time event triggered (and not in legacy BIP mode)"
+        );
       }
       _lastSleepLayoutState = Settings.useSleepTimeLayout();
       return chooseLayoutByPriority(dc);
@@ -66,7 +68,7 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
       _currentLayout = Rez.Layouts.BurnInProtectionLayout(dc);
     } else if (layoutPriority == Config.LAYOUT_SLEEP) {
       if (Log has :debug) {
-        Log.debug("set sleep time layout");
+        Log.debug("set sleep layout (sleep time or user selected)");
       }
       _lastSleepLayoutState = true;
       _currentLayout = Rez.Layouts.SleepLayout(dc);
@@ -79,7 +81,13 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
       if (Log has :debug) {
         Log.debug("set default layout");
       }
-      _currentLayout = _activeDefaultLayout == Config.LAYOUT_ORBIT ? Rez.Layouts.OrbitLayout(dc) : Rez.Layouts.CirclesLayout(dc);
+      if (_activeDefaultLayout == Config.LAYOUT_ORBIT) {
+        _currentLayout = Rez.Layouts.OrbitLayout(dc);
+      } else if (_activeDefaultLayout == Config.LAYOUT_VOID) {
+        _currentLayout = Rez.Layouts.VoidLayout(dc);
+      } else {
+        _currentLayout = Rez.Layouts.CirclesLayout(dc);
+      }
     }
 
     return _currentLayout;
@@ -157,7 +165,10 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
 
   (:mipDisplay)
   function onPartialUpdate(dc) {
-    if (!Settings.useSleepTimeLayout() && Properties.getValue("activeHeartrate")) {
+    if (
+      !Settings.useSleepTimeLayout() &&
+      Properties.getValue("activeHeartrate")
+    ) {
       _dataFieldUpdateCounter += 1;
       _dataFieldUpdateCounter = _dataFieldUpdateCounter % 10;
 
@@ -187,7 +198,10 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
 
   //! check if watch requires burn-in protection (AMOLED)
   protected function requiresBurnInProtection() as Boolean {
-    return _settings() has :requiresBurnInProtection && _settings().requiresBurnInProtection;
+    return (
+      _settings() has :requiresBurnInProtection &&
+      _settings().requiresBurnInProtection
+    );
   }
 }
 
@@ -209,16 +223,24 @@ class ProtomoleculeFaceViewDelegate extends WatchUi.WatchFaceDelegate {
 
       for (var i = 0; i < drawables.size(); i += 1) {
         var drawable = drawables[i];
-        if (drawable instanceof DataFieldDrawable || drawable instanceof DateAndTime) {
+        if (
+          drawable instanceof DataFieldDrawable ||
+          drawable instanceof DateAndTime
+        ) {
           try {
-            var complicationId = drawable.getComplicationForCoordinates(coordinates[0], coordinates[1]);
+            var complicationId = drawable.getComplicationForCoordinates(
+              coordinates[0],
+              coordinates[1]
+            );
             if (complicationId != null) {
               startGlance(complicationId);
               return true;
             }
           } catch (error) {
             if (Log has :debug) {
-              Log.debug("Could not handle onPress. Error: " + error.getErrorMessage());
+              Log.debug(
+                "Could not handle onPress. Error: " + error.getErrorMessage()
+              );
             }
             return false;
           }

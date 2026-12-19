@@ -6,6 +6,8 @@
   <string id="LayoutOrbitItem">Orbit</string>
   <string id="LayoutCircles">Kreise (8 Datenfelder)</string>
   <string id="LayoutCirclesItem">Kreise</string>
+  <string id="LayoutVoid">Leere (4 Datenfelder)</string>
+  <string id="LayoutVoidItem">Leere</string>
   
   <string id="ThemeExpanse">Expanse</string>
   <string id="ThemeEarth">UN</string>
@@ -57,6 +59,7 @@
   <string id="ODSettingsRightOrbitTitle">Rechtes Datenfeld</string>
 
   <string id="SettingsCirclesLayoutGroupTitle">Kreise Datenfeld Einstellungen</string>
+  <string id="SettingsVoidLayoutGroupTitle">Leere Layout Einstellungen</string>
   <string id="SettingsOuterTitle">[Kreise] DF außen</string>
   <string id="SettingsUpper1Title">[Kreise] DF oben links</string>
   <string id="SettingsUpper2Title">[Kreise] DF oben rechts</string>

@@ -31,4 +31,6 @@
   <property id="outerOrbitDataField" type="number">1</property>
   <property id="leftOrbitDataField" type="number">2</property>
   <property id="rightOrbitDataField" type="number">3</property>
+
+  <property id="voidDataFieldUp" type="number">2</property>
 </properties>

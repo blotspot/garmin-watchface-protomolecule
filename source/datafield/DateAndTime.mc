@@ -12,6 +12,7 @@ class DateAndTime extends WatchUi.Drawable {
 
   private var _dateX as Number;
   private var _dateY as Number;
+  private var _dateJustify as Number; // horizontal text justification of the date line
   private var _dateFont as WatchUi.Resource;
 
   private var _timeY as Number;
@@ -48,13 +49,16 @@ class DateAndTime extends WatchUi.Drawable {
         :visible as Boolean,
         :drawHeight as Number,
         :drawWidth as Number,
+        :dateX as Numeric,
+        :dateJustify as Number,
       }
   ) {
     Drawable.initialize(params);
 
     _burnInProtectionMode = Settings.burnInProtectionMode && !Settings.HAS_DISPLAY_MODE;
 
-    _dateX = ((Settings.useSleepTimeLayout() ? 0.832 : 0.5) * params[:drawWidth]).toNumber();
+    _dateX = (params[:dateX] * params[:drawWidth]).toNumber();
+    _dateJustify = params[:dateJustify];
     _dateY = (0.31 * params[:drawHeight]).toNumber();
 
     _hoursX = (0.485 * params[:drawWidth]).toNumber();
@@ -107,7 +111,7 @@ class DateAndTime extends WatchUi.Drawable {
     dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
     // Date
     var date = getDateLine(now);
-    dc.drawText(_dateX, _dateY + offsetY, _dateFont, date, (Settings.useSleepTimeLayout() ? 0 : 1) | Graphics.TEXT_JUSTIFY_VCENTER);
+    dc.drawText(_dateX, _dateY + offsetY, _dateFont, date, _dateJustify | Graphics.TEXT_JUSTIFY_VCENTER);
     // Hours
     dc.drawText(_hoursX, _timeY + offsetY, Settings.resource(Rez.Fonts.HoursFont), hours, Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
     // Minutes
@@ -200,8 +204,10 @@ class DateAndTime extends WatchUi.Drawable {
   private function getDateHitbox(params as { :drawWidth as Number, :drawHeight as Number }) {
     var width = params[:drawWidth] * 0.4;
     var height = params[:drawHeight] * 0.12;
+    // anchor the hitbox the same way the date text is anchored at _dateX
+    var offsetX = _dateJustify == Graphics.TEXT_JUSTIFY_RIGHT ? width : _dateJustify == Graphics.TEXT_JUSTIFY_CENTER ? width / 2 : 0;
     return {
-      :x => _dateX - width / 2,
+      :x => _dateX - offsetX,
       :y => _dateY - height / 2 + Settings.PEN_WIDTH,
       :width => width,
       :height => height,

@@ -6,6 +6,8 @@
   <string id="LayoutOrbitItem">Orbite</string>
   <string id="LayoutCircles">Cercles (8 Champs de Données)</string>
   <string id="LayoutCirclesItem">Cercles</string>
+  <string id="LayoutVoid">Vide (4 Champs de Données)</string>
+  <string id="LayoutVoidItem">Vide</string>
   
   <string id="ThemeExpanse">Expanse</string>
   <string id="ThemeEarth">ONU</string>
@@ -57,6 +59,7 @@
   <string id="ODSettingsRightOrbitTitle">Indicateur Droit</string>
 
   <string id="SettingsCirclesLayoutGroupTitle">Paramètres de Disposition Cercles</string>
+  <string id="SettingsVoidLayoutGroupTitle">Paramètres de Disposition Vide</string>
   <string id="SettingsOuterTitle">[Cercles] Indicateur Extérieur</string>
   <string id="SettingsUpper1Title">[Cercles] Indicateur Supérieur Gauche</string>
   <string id="SettingsUpper2Title">[Cercles] Indicateur Supérieur Droit</string>

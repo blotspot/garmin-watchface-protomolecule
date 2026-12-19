@@ -20,11 +20,25 @@ function testLayoutPriorityPrecedence(logger as Test.Logger) as Boolean {
   var sleepMode = getLayoutPriority(true, true, true, Config.LAYOUT_CIRCLES);
   var lowPower = getLayoutPriority(true, true, false, Config.LAYOUT_CIRCLES);
   var defaultLayout = getLayoutPriority(false, true, false, Config.LAYOUT_ORBIT);
+  var voidLayout = getLayoutPriority(false, true, false, Config.LAYOUT_VOID);
+  var voidLowPower = getLayoutPriority(true, true, false, Config.LAYOUT_VOID);
+  var voidLegacyBip = getLayoutPriority(true, false, false, Config.LAYOUT_VOID);
   logger.debug("Layout priority checks");
   return legacyBip == Config.LAYOUT_BIP
     && sleepMode == Config.LAYOUT_SLEEP
     && lowPower == Config.LAYOUT_LPM
-    && defaultLayout == Config.LAYOUT_ORBIT;
+    && defaultLayout == Config.LAYOUT_ORBIT
+    && voidLayout == Config.LAYOUT_VOID
+    && voidLowPower == Config.LAYOUT_LPM
+    && voidLegacyBip == Config.LAYOUT_BIP;
+}
+
+(:test)
+function testSelectableLayoutValuesMatchSettings(logger as Test.Logger) as Boolean {
+  // the "layout" property stores the list index of the menu and settings.xml entries (0, 1, 2),
+  // so the selectable layouts must keep these values
+  logger.debug("Selectable layout values");
+  return Config.LAYOUT_ORBIT == 0 && Config.LAYOUT_CIRCLES == 1 && Config.LAYOUT_VOID == 2;
 }
 
 (:test)
