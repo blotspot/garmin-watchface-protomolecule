@@ -45,15 +45,15 @@ class DataFieldDrawable extends WatchUi.Drawable {
     $.saveSetAntiAlias(dc, true);
     self.drawDataField(dc, partial);
     if (self has :mHitbox && mHitbox != null && self has :drawHitbox) {
-      drawHitbox(dc, Graphics.COLOR_BLUE);
+      drawHitbox(dc);
     }
     $.saveSetAntiAlias(dc, false);
   }
 
   (:debug,:onPressComplication)
-  protected function drawHitbox(dc, color) {
+  protected function drawHitbox(dc) {
     dc.setPenWidth(1);
-    dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+    dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
     dc.drawRoundedRectangle(mHitbox[:x], mHitbox[:y], mHitbox[:width], mHitbox[:height], Settings.ICON_SIZE * 0.5);
   }
 
