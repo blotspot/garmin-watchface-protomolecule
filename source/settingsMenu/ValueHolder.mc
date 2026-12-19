@@ -170,6 +170,38 @@ class DataFieldFactory extends ValueHolder {
   }
 }
 
+class ColorFactory extends ValueHolder {
+  private var _colors as Array<Number>;
+
+  function initialize(settingsId as String) {
+    _colors = ColorPalette.colors();
+    mSelectionIndex = getIndex(Properties.getValue(settingsId) as Number);
+    ValueHolder.initialize(settingsId, {});
+  }
+
+  protected function getTextValue(index as Number) as String {
+    return Settings.resource(ColorPalette.labels()[index]).toString();
+  }
+
+  function getSettingsValue(index as Number) as Number {
+    return _colors[index];
+  }
+
+  function getIconDrawable(index as Number) as Drawable? {
+    return new ColorSwatchDrawable(_colors[index]);
+  }
+
+  //! colors outside the palette focus the first entry
+  function getIndex(value as Number) as Number {
+    var index = _colors.indexOf(value);
+    return index < 0 ? 0 : index;
+  }
+
+  function getSize() as Number {
+    return _colors.size();
+  }
+}
+
 class NumberFactory extends ValueHolder {
   private var _start as Number;
   private var _stop as Number;

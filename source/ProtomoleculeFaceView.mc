@@ -70,7 +70,7 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
       }
       _lastSleepLayoutState = true;
       _currentLayout = Rez.Layouts.SleepLayout(dc);
-    } else if (layoutPriority == Config.LAYOUT_LPM) {
+    } else if (layoutPriority == Config.LAYOUT_LPM && _activeDefaultLayout != Config.LAYOUT_VOID) {
       if (Log has :debug) {
         Log.debug("set low power mode layout (AMOLEDs above API 5)");
       }

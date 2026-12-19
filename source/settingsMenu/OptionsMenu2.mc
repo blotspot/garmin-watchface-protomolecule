@@ -20,7 +20,7 @@ class OptionsMenu2 extends WatchUi.Menu2 {
 
 class OptionsMenu2Delegate extends WatchUi.Menu2InputDelegate {
   var holder as ValueHolder?;
-  private var _parent as MenuItem;
+  protected var _parent as MenuItem;
 
   function initialize(parent as MenuItem) {
     Menu2InputDelegate.initialize();
@@ -35,6 +35,40 @@ class OptionsMenu2Delegate extends WatchUi.Menu2InputDelegate {
 
   function onBack() {
     WatchUi.popView(WatchUi.SLIDE_RIGHT);
+  }
+}
+
+//! picking a built-in theme removes the custom color menu item from the view
+class ThemeOptionsMenu2Delegate extends OptionsMenu2Delegate {
+  var _colorsMenu as Menu2;
+  var _settingsDelegate as Menu2InputDelegate;
+  function initialize(parent as MenuItem, colorsMenu as Menu2, settingsDelegate as Menu2InputDelegate) {
+    OptionsMenu2Delegate.initialize(parent);
+    _colorsMenu = colorsMenu;
+    _settingsDelegate = settingsDelegate;
+  }
+
+  function onSelect(item as WatchUi.MenuItem) {
+    OptionsMenu2Delegate.onSelect(item);
+    if (holder.getSettingsValue(item.getId() as Number) == Config.THEME_CUSTOM) {
+      WatchUi.pushView(_colorsMenu, _settingsDelegate, WatchUi.SLIDE_LEFT);
+    }
+  }
+}
+
+//! picking a custom color also switches to the custom theme,
+//! otherwise the choice would have no visible effect
+class ColorOptionsMenu2Delegate extends OptionsMenu2Delegate {
+  function initialize(parent as MenuItem) {
+    OptionsMenu2Delegate.initialize(parent);
+  }
+
+  function onSelect(item as WatchUi.MenuItem) {
+    var color = holder.getSettingsValue(item.getId() as Number);
+    if (_parent instanceof WatchUi.IconMenuItem) {
+      (_parent as WatchUi.IconMenuItem).setIcon(new ColorSwatchDrawable(color));
+    }
+    OptionsMenu2Delegate.onSelect(item);
   }
 }
 

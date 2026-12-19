@@ -1,6 +1,10 @@
 <properties>  
   <property id="layout" type="number">0</property>
   <property id="theme" type="number">0</property>
+  <!-- custom theme colors (RGB as decimal), defaults are the Expanse colors -->
+  <property id="customPrimaryColor" type="number">16755200</property>
+  <property id="customSecondary1Color" type="number">43775</property>
+  <property id="customSecondary2Color" type="number">16711680</property>
   
   <property id="caloriesGoal" type="number">2000</property>
   <property id="batteryThreshold" type="number">20</property>

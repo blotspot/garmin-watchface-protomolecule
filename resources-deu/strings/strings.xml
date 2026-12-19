@@ -13,6 +13,7 @@
   <string id="ThemeEarth">UN</string>
   <string id="ThemeMars">MCR</string>
   <string id="ThemeBelt">Belt</string>
+  <string id="ThemeCustom">Eigenes</string>
 
   <string id="GenericSettingsGroupTitle">Allgemeine Einstellungen</string>
   <string id="SettingsLayoutTitle">Layout</string>
@@ -119,4 +120,30 @@
   <string id="DateWeek5">Do</string>
   <string id="DateWeek6">Fr</string>
   <string id="DateWeek7">Sa</string>
+
+  <string id="SettingsCustomColorsTitle">Eigene Farben</string>
+  <string id="SettingsCustomPrimaryTitle">[Eigenes Design] Primärfarbe</string>
+  <string id="SettingsCustomSecondary1Title">[Eigenes Design] Sekundärfarbe 1</string>
+  <string id="SettingsCustomSecondary2Title">[Eigenes Design] Sekundärfarbe 2</string>
+  <string id="ODSettingsCustomPrimaryTitle">Primär</string>
+  <string id="ODSettingsCustomSecondary1Title">Sekundär 1</string>
+  <string id="ODSettingsCustomSecondary2Title">Sekundär 2</string>
+
+  <string id="ColorWhite">Weiß</string>
+  <string id="ColorLightGray">Hellgrau</string>
+  <string id="ColorRed">Rot</string>
+  <string id="ColorDarkRed">Dunkelrot</string>
+  <string id="ColorOrange">Orange</string>
+  <string id="ColorAmber">Bernstein</string>
+  <string id="ColorYellow">Gelb</string>
+  <string id="ColorLime">Limette</string>
+  <string id="ColorGreen">Grün</string>
+  <string id="ColorDarkGreen">Dunkelgrün</string>
+  <string id="ColorMint">Mint</string>
+  <string id="ColorCyan">Cyan</string>
+  <string id="ColorSkyBlue">Himmelblau</string>
+  <string id="ColorBlue">Blau</string>
+  <string id="ColorPurple">Lila</string>
+  <string id="ColorMagenta">Magenta</string>
+  <string id="ColorPink">Pink</string>
 </strings>

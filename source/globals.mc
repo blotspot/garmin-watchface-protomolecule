@@ -20,14 +20,15 @@ module Config {
   }
 
   enum Theme {
+    // persisted user choices: values must match the list entries in settings.xml
     THEME_EXPANSE,
     THEME_EARTH,
     THEME_MARS,
     THEME_BELT,
+    THEME_CUSTOM,
   }
 
   enum Color {
-    COLOR_CUSTOM = -1,
     COLOR_PRIMARY,
     COLOR_SECONDARY_1,
     COLOR_SECONDARY_2,
@@ -80,31 +81,62 @@ module Config {
   }
 }
 
+//! property keys of the user defined colors, indexed by Config.Color
+const CUSTOM_COLOR_PROPERTIES = ["customPrimaryColor", "customSecondary1Color", "customSecondary2Color"];
+
 function themeColor(sectionId as Config.Color) as ColorType {
-  if (sectionId == Config.COLOR_CUSTOM) {
-    // do something
-    return Graphics.COLOR_WHITE;
-  } else {
-    var _COLORS = [
-      /* EXPANSE */
-      0xffaa00, // PRIMARY
-      0x00aaff, // SECONDARY_1
-      0xff0000, // SECONDARY_2
-      /* EARTH */
-      0x00aaff, // PRIMARY
-      0x00ffff, // SECONDARY_1
-      0x00ffff, // SECONDARY_2
-      /* MARS */
-      0xff0000, // PRIMARY
-      0xff5500, // SECONDARY_1
-      0xff5500, // SECONDARY_2
-      /* BELT */
-      0xffaa00, // PRIMARY
-      0xffff00, // SECONDARY_1
-      0xffff00, // SECONDARY_2
-    ];
-    return _COLORS[(Properties.getValue("theme") as Config.Theme) * 3 /* MAX_COLOR_ID */ + sectionId];
+  var theme = Properties.getValue("theme") as Config.Theme;
+  var customColor = null;
+  if (theme == Config.THEME_CUSTOM) {
+    customColor = Properties.getValue(CUSTOM_COLOR_PROPERTIES[sectionId]) as Number?;
   }
+  return resolveThemeColor(theme, sectionId, customColor);
+}
+
+//! Copies the colors of an active built-in theme into the custom colors,
+//! so editing a custom color always starts from the colors on screen.
+//! Does nothing while the custom theme is active and only writes changed values.
+function syncCustomColorsWithTheme() as Void {
+  var theme = Properties.getValue("theme") as Config.Theme;
+  if (theme == Config.THEME_CUSTOM) {
+    return;
+  }
+  for (var i = 0; i < CUSTOM_COLOR_PROPERTIES.size(); i++) {
+    var color = resolveThemeColor(theme, i as Config.Color, null);
+    if (Properties.getValue(CUSTOM_COLOR_PROPERTIES[i]) != color) {
+      Properties.setValue(CUSTOM_COLOR_PROPERTIES[i], color);
+    }
+  }
+}
+
+//! @param customColor the user defined color, only used for THEME_CUSTOM
+//! falls back to the Expanse colors for a missing custom color or an unknown theme
+function resolveThemeColor(theme as Config.Theme, sectionId as Config.Color, customColor as Number?) as ColorType {
+  if (theme == Config.THEME_CUSTOM && customColor != null) {
+    return customColor;
+  }
+  if (theme < Config.THEME_EXPANSE || theme >= Config.THEME_CUSTOM) {
+    theme = Config.THEME_EXPANSE;
+  }
+  var _COLORS = [
+    /* EXPANSE */
+    0xffaa00, // PRIMARY
+    0x00aaff, // SECONDARY_1
+    0xff0000, // SECONDARY_2
+    /* EARTH */
+    0x00aaff, // PRIMARY
+    0x00ffff, // SECONDARY_1
+    0x00ffff, // SECONDARY_2
+    /* MARS */
+    0xff0000, // PRIMARY
+    0xff5500, // SECONDARY_1
+    0xff5500, // SECONDARY_2
+    /* BELT */
+    0xffaa00, // PRIMARY
+    0xffff00, // SECONDARY_1
+    0xffff00, // SECONDARY_2
+  ];
+  return _COLORS[theme * 3 /* MAX_COLOR_ID */ + sectionId];
 }
 
 function saveSetAntiAlias(dc, enabled as Boolean) as Void {

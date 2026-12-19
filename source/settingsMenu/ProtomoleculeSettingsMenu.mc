@@ -31,14 +31,9 @@ class ProtomoleculeSettingsMenu extends WatchUi.Menu2 {
         $.getLayoutString(Properties.getValue("layout") as Layout)
       )
     );
+    var theme = Properties.getValue("theme") as Theme;
     addItem($.menuItem("layoutSettings", Settings.resource(Rez.Strings.SettingsLayoutSettingsTitle), null));
-    addItem(
-      $.menuItem(
-        "theme",
-        Settings.resource(Rez.Strings.SettingsThemeTitle),
-        $.getThemeString(Properties.getValue("theme") as Theme)
-      )
-    );
+    addItem($.menuItem("theme", Settings.resource(Rez.Strings.SettingsThemeTitle), $.getThemeString(theme)));
     addItem($.menuItem("timeSettings", Settings.resource(Rez.Strings.SettingsTimeSettingsTitle), null));
     if (self has :addActiveHeartRateMenuItem) {
       addActiveHeartRateMenuItem();
@@ -260,6 +255,31 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
     WatchUi.pushView(menu, self, WatchUi.SLIDE_LEFT);
   }
 
+  private function getCustomColorsMenu() as WatchUi.Menu2 {
+    var menu = new WatchUi.Menu2({
+      :title => Settings.resource(Rez.Strings.SettingsCustomColorsTitle),
+    });
+    var labels = [
+      Rez.Strings.ODSettingsCustomPrimaryTitle,
+      Rez.Strings.ODSettingsCustomSecondary1Title,
+      Rez.Strings.ODSettingsCustomSecondary2Title,
+    ];
+    for (var i = 0; i < $.CUSTOM_COLOR_PROPERTIES.size(); i++) {
+      var id = $.CUSTOM_COLOR_PROPERTIES[i];
+      var color = $.resolveThemeColor(Config.THEME_CUSTOM, i as Config.Color, Properties.getValue(id) as Number?);
+      menu.addItem(
+        new WatchUi.IconMenuItem(
+          Settings.resource(labels[i]),
+          ColorPalette.getColorString(color),
+          id,
+          new ColorSwatchDrawable(color),
+          null
+        )
+      );
+    }
+    return menu;
+  }
+
   private function pushTimeSettingsMenu() {
     var menu = new WatchUi.Menu2({
       :title => Settings.resource(Rez.Strings.SettingsTimeSettingsTitle),
@@ -404,6 +424,12 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
   }
 
   protected function pushOptionsMenu(item as MenuItem, id as String) {
+    if ($.CUSTOM_COLOR_PROPERTIES.indexOf(id) >= 0) {
+      var colorOptions = new ColorOptionsMenu2Delegate(item);
+      colorOptions.holder = new ColorFactory(id);
+      WatchUi.pushView(new OptionsMenu2(colorOptions.holder, item.getLabel()), colorOptions, WatchUi.SLIDE_LEFT);
+      return;
+    }
     var options = new OptionsMenu2Delegate(item);
     if ("layout".equals(id)) {
       options.holder = new FixedValuesFactory(
@@ -417,12 +443,14 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       );
     }
     if ("theme".equals(id)) {
+      options = new ThemeOptionsMenu2Delegate(item, getCustomColorsMenu(), self);
       options.holder = new FixedValuesFactory(
         [
           $.getThemeString(Config.THEME_EXPANSE),
           $.getThemeString(Config.THEME_EARTH),
           $.getThemeString(Config.THEME_MARS),
           $.getThemeString(Config.THEME_BELT),
+          $.getThemeString(Config.THEME_CUSTOM),
         ],
         id,
         {}
@@ -541,7 +569,13 @@ function menuItem(id as String, label as String, subLabel as String?) {
 }
 
 function getThemeString(themeId as Theme) {
-  var _theme = [Rez.Strings.ThemeExpanse, Rez.Strings.ThemeEarth, Rez.Strings.ThemeMars, Rez.Strings.ThemeBelt];
+  var _theme = [
+    Rez.Strings.ThemeExpanse,
+    Rez.Strings.ThemeEarth,
+    Rez.Strings.ThemeMars,
+    Rez.Strings.ThemeBelt,
+    Rez.Strings.ThemeCustom,
+  ];
   return Settings.resource(_theme[themeId]);
 }
 

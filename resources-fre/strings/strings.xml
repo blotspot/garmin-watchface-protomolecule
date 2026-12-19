@@ -13,6 +13,7 @@
   <string id="ThemeEarth">ONU</string>
   <string id="ThemeMars">MCR</string>
   <string id="ThemeBelt">Ceinture</string>
+  <string id="ThemeCustom">Personnalisé</string>
 
   <string id="GenericSettingsGroupTitle">Paramètres Généraux</string>
   <string id="SettingsChooseLayoutTitle">Choisir la Disposition</string>
@@ -119,4 +120,30 @@
   <string id="DateWeek5">Jeu</string>
   <string id="DateWeek6">Ven</string>
   <string id="DateWeek7">Sam</string>
+
+  <string id="SettingsCustomColorsTitle">Couleurs Personnalisées</string>
+  <string id="SettingsCustomPrimaryTitle">[Thème Personnalisé] Couleur Principale</string>
+  <string id="SettingsCustomSecondary1Title">[Thème Personnalisé] Couleur Secondaire 1</string>
+  <string id="SettingsCustomSecondary2Title">[Thème Personnalisé] Couleur Secondaire 2</string>
+  <string id="ODSettingsCustomPrimaryTitle">Principale</string>
+  <string id="ODSettingsCustomSecondary1Title">Secondaire 1</string>
+  <string id="ODSettingsCustomSecondary2Title">Secondaire 2</string>
+
+  <string id="ColorWhite">Blanc</string>
+  <string id="ColorLightGray">Gris Clair</string>
+  <string id="ColorRed">Rouge</string>
+  <string id="ColorDarkRed">Rouge Foncé</string>
+  <string id="ColorOrange">Orange</string>
+  <string id="ColorAmber">Ambre</string>
+  <string id="ColorYellow">Jaune</string>
+  <string id="ColorLime">Citron Vert</string>
+  <string id="ColorGreen">Vert</string>
+  <string id="ColorDarkGreen">Vert Foncé</string>
+  <string id="ColorMint">Menthe</string>
+  <string id="ColorCyan">Cyan</string>
+  <string id="ColorSkyBlue">Bleu Ciel</string>
+  <string id="ColorBlue">Bleu</string>
+  <string id="ColorPurple">Violet</string>
+  <string id="ColorMagenta">Magenta</string>
+  <string id="ColorPink">Rose</string>
 </strings>
