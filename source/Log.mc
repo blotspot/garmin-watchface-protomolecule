@@ -4,10 +4,6 @@ import Toybox.Application;
 
 (:debug)
 module Log {
-  function isDebugEnabled() as Boolean {
-    return true;
-  }
-
   function debug(string) {
     System.println("debug :: " + string);
   }
@@ -15,9 +11,4 @@ module Log {
 
 (:release)
 module Log {
-  function isDebugEnabled() as Boolean {
-    return false;
-  }
-
-  function debug(string) {}
 }

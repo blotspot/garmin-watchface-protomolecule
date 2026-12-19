@@ -2,11 +2,10 @@ import Toybox.WatchUi;
 import Toybox.Graphics;
 import Toybox.Application;
 import Toybox.Lang;
-import Color;
+import Config;
 
 class SecondaryDataField extends DataFieldDrawable {
-  hidden var mOffsetMod as Numeric;
-  hidden var mColor as Number;
+  private var _offsetMod as Numeric;
 
   function initialize(
     params as
@@ -17,79 +16,116 @@ class SecondaryDataField extends DataFieldDrawable {
         :width as Numeric,
         :height as Numeric,
         :visible as Boolean,
-        :fieldId as Number,
+        :fieldId as FieldId,
         :position as Number,
         :x as Numeric,
         :y as Numeric,
-        :color as Number,
+        :drawWidth as Number,
+        :drawHeight as Number,
       }
   ) {
     //! redefine locX / locY.
     //! Doing it the stupid way because the layout isn't allowing a `dc` call in their definition.
-    params[:locX] = params[:x];
-    params[:locY] = params[:y];
+    params[:locX] = params[:x] * params[:drawWidth];
+    params[:locY] = params[:y] * params[:drawHeight];
     DataFieldDrawable.initialize(params);
 
     var pos = params[:position];
-    mOffsetMod = pos == 2 ? 0 : pos == 1 ? 0.5 : 1;
-    mColor = params.hasKey(:color) ? themeColor(params[:color]) : Graphics.COLOR_WHITE;
+    _offsetMod = pos == 2 ? 0 : pos == 1 ? 0.5 : 1;
+
+    if (self has :setHitbox && !Settings.useSleepTimeLayout() && !Settings.lowPowerMode) {
+      setHitbox();
+    }
   }
 
   function draw(dc) {
     DataFieldDrawable.draw(dc);
     if (mLastInfo != null) {
-      update(dc, false);
+      DataFieldDrawable.drawDataField(dc, false);
     }
   }
 
-  function update(dc, partial as Boolean) {
+  protected function drawDataField(dc, partial as Boolean) {
     //! stroke width acts as buffer used in the clipping region and between icon and text
     var dim = getDimensions(dc);
     setClippingRegion(dc, dim);
+
     if (partial) {
       clearForPartialUpdate(dc);
     }
     if (mLastInfo.progress == 0) {
       dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
     } else {
-      dc.setColor(mColor, Graphics.COLOR_TRANSPARENT);
+      dc.setColor(getForeground(), Graphics.COLOR_TRANSPARENT);
     }
 
-    var offsetX = dim[0] * mOffsetMod + Settings.strokeWidth / 2d;
-    mLastInfo.icon.drawAt(dc, locX - offsetX + Settings.iconSize / 2d /* icon will be centered at x, so add half icon size */, locY);
+    var offsetX = dim[0] * _offsetMod + Settings.PEN_WIDTH / 2d;
+    mLastInfo.icon.drawAt(
+      dc,
+      locX - offsetX + Settings.ICON_SIZE / 2d /* icon will be centered at x, so add half icon size */,
+      locY
+    );
     if (mLastInfo.text != null) {
       dc.drawText(
-        locX - offsetX + Settings.iconSize + Settings.strokeWidth,
+        locX - offsetX + Settings.ICON_SIZE + Settings.PEN_WIDTH,
         locY - 1, // just txt font things :shrug:
         Settings.resource(Rez.Fonts.SecondaryIndicatorFont),
         mLastInfo.text,
-        2 | 4
+        Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
       );
     }
   }
 
-  function partialUpdate(dc) {
-    DataFieldDrawable.drawPartialUpdate(dc, method(:update));
-  }
-
-  hidden function setClippingRegion(dc, dim as Array<Numeric>) {
-    var offsetX = dim[0] * mOffsetMod;
+  protected function setClippingRegion(dc, dim as Array<Numeric>) {
+    var offsetX = dim[0] * _offsetMod;
     dc.setClip(locX - offsetX, locY - dim[1] / 2, dim[0], dim[1]);
   }
 
-  hidden function clearForPartialUpdate(dc) {
-    // clear with background color so we don't draw over existing text
-    dc.setColor(Graphics.COLOR_WHITE, 0);
-    dc.clear();
+  (:onPressComplication)
+  protected function setHitbox() {
+    var width = Settings.ICON_SIZE * 2.7;
+    var height = Settings.ICON_SIZE * 1.5;
+
+    mHitbox = {
+      :width => width,
+      :height => height,
+      :x => locX - width * _offsetMod - Settings.PEN_WIDTH,
+      :y => locY - height / 2,
+    };
   }
 
-  hidden function getDimensions(dc) as Array<Numeric> {
+  private function clearForPartialUpdate(dc) {
+    // clear with background color so we don't draw over existing text
+    dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+    dc.clear();
+    if (self has :restoreBackgroundImage) {
+      restoreBackgroundImage(dc);
+    }
+  }
+
+  //! redraw the background image inside the clipping region of this field
+  (:backgroundImage)
+  protected function restoreBackgroundImage(dc) as Void {
+    $.drawBackgroundImage(dc);
+  }
+
+  private function getDimensions(dc) as Array<Numeric> {
     var textWidth = 0;
     if (mLastInfo.text != null) {
       textWidth = dc.getTextWidthInPixels(mLastInfo.text, Settings.resource(Rez.Fonts.SecondaryIndicatorFont));
     }
-    var fieldWidth = textWidth + Settings.iconSize + Settings.strokeWidth * 2;
+    var fieldWidth = textWidth + Settings.ICON_SIZE + Settings.PEN_WIDTH * 2;
     // NOTE: +1 makes me less nervous about the bounds on 218x218 size displays and that's a good thing
-    return [fieldWidth, Settings.iconSize + Settings.strokeWidth * 2 + 1];
+    return [fieldWidth, Settings.ICON_SIZE + Settings.PEN_WIDTH * 2 + 1];
+  }
+
+  private function getForeground() as ColorType {
+    switch (mFieldId) {
+      case Config.FIELD_VOID_UP:
+      case Config.FIELD_SLEEP_UP:
+        return $.themeColor(Config.COLOR_PRIMARY);
+      default:
+        return Graphics.COLOR_WHITE;
+    }
   }
 }

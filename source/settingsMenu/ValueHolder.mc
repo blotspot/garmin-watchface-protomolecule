@@ -2,15 +2,12 @@ import Toybox.Application.Properties;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
+import Config;
+import Toybox.Math;
 
 class ValueHolder {
-  hidden var mPrefix as String;
-  hidden var mSuffix as String;
-  hidden var sizeCallback as Method;
-  hidden var indexCallback as Method;
-  hidden var textValueCallback as Method;
-  hidden var settingsValueCallback as Method;
-  hidden var iconDrawableCallback as Method;
+  protected var mPrefix as String;
+  protected var mSuffix as String;
 
   protected var mSettingsId as String;
   protected var mSelectionIndex as Number?;
@@ -21,21 +18,11 @@ class ValueHolder {
       {
         :prefix as String,
         :suffix as String,
-        :size as Method,
-        :index as Method,
-        :textValue as Method,
-        :settingsValue as Method,
-        :iconDrawable as Method,
       }?
   ) {
     mSettingsId = settingsId;
     mPrefix = options.hasKey(:prefix) ? options[:prefix] : "";
     mSuffix = options.hasKey(:suffix) ? options[:suffix] : "";
-    sizeCallback = options[:size];
-    indexCallback = options[:index];
-    textValueCallback = options[:textValue];
-    settingsValueCallback = options[:settingsValue];
-    iconDrawableCallback = options[:iconDrawable];
     if (mSelectionIndex == null) {
       mSelectionIndex = 0;
     }
@@ -55,31 +42,31 @@ class ValueHolder {
 
   //! get the settings value of the element at this index.
   function getSettingsValue(index as Number) as Number {
-    return settingsValueCallback.invoke(index);
+    return self.getSettingsValue(index);
   }
 
   function getIconDrawable(index as Number) as Drawable? {
-    return iconDrawableCallback.invoke(index);
+    return self.getIconDrawable(index);
   }
 
   //! get the amount of elements in this Holder object
   function getSize() as Number {
-    return sizeCallback.invoke();
+    return self.getSize();
   }
 
   //! gets the raw text value at the requested index
   protected function getTextValue(index as Number) as String {
-    return textValueCallback.invoke(index);
+    return self.getTextValue(index);
   }
 
   //! get the index based on the value
   protected function getIndex(value) as Number {
-    return indexCallback.invoke(value);
+    return self.getIndex(value);
   }
 }
 
 class FixedValuesFactory extends ValueHolder {
-  hidden var mValues as Array<String>;
+  private var _values as Array<String>;
 
   function initialize(
     values as Array<String>,
@@ -88,24 +75,24 @@ class FixedValuesFactory extends ValueHolder {
       {
         :prefix as String,
         :suffix as String,
+        :initialIndex as Number,
       }?
   ) {
-    mValues = values;
-    mSelectionIndex = Properties.getValue(settingsId) as Number;
+    _values = values;
+    if (options != null && options.hasKey(:initialIndex)) {
+      mSelectionIndex = options[:initialIndex] as Number;
+    } else {
+      mSelectionIndex = Properties.getValue(settingsId) as Number;
+    }
 
     if (options == null) {
       options = {};
     }
-    options[:size] = method(:getSize);
-    options[:index] = method(:getIndex);
-    options[:textValue] = method(:getTextValue);
-    options[:settingsValue] = method(:getSettingsValue);
-    options[:iconDrawable] = method(:getIconDrawable);
     ValueHolder.initialize(settingsId, options);
   }
 
   protected function getTextValue(index as Number) as String {
-    return mValues[index].toString();
+    return _values[index].toString();
   }
 
   function getSettingsValue(index as Number) as Number {
@@ -117,19 +104,19 @@ class FixedValuesFactory extends ValueHolder {
   }
 
   function getIndex(value as String) as Number {
-    return mValues.indexOf(value);
+    return _values.indexOf(value);
   }
 
   function getSize() as Number {
-    return mValues.size();
+    return _values.size();
   }
 }
 
 class DataFieldFactory extends ValueHolder {
-  hidden var mValues as Array<Number>;
+  private var _values as Array<FieldType>;
 
   function initialize(
-    values as Array<Number>,
+    values as Array<FieldType>,
     settingsId as String,
     options as
       {
@@ -137,17 +124,12 @@ class DataFieldFactory extends ValueHolder {
         :suffix as String,
       }?
   ) {
-    mValues = values;
-    mSelectionIndex = getIndex(Properties.getValue(settingsId) as Number);
+    _values = values;
+    mSelectionIndex = getIndex(Properties.getValue(settingsId) as FieldType);
 
     if (options == null) {
       options = {};
     }
-    options[:size] = method(:getSize);
-    options[:index] = method(:getIndex);
-    options[:textValue] = method(:getTextValue);
-    options[:settingsValue] = method(:getSettingsValue);
-    options[:iconDrawable] = method(:getIconDrawable);
     ValueHolder.initialize(settingsId, options);
   }
 
@@ -168,32 +150,63 @@ class DataFieldFactory extends ValueHolder {
       /* 12 */ Rez.Strings.DataFieldSeconds,
       /* 13 */ Rez.Strings.DataFieldStressLevel,
     ];
-    return Settings.resource(DataFieldRez[mValues[index]]).toString();
+    return Settings.resource(DataFieldRez[_values[index]]).toString();
   }
 
   function getSettingsValue(index as Number) as Number {
-    return mValues[index];
+    return _values[index];
   }
 
   function getIconDrawable(index as Number) as Drawable? {
-    return DataFieldInfo.getIconDrawableForType(mValues[index], null);
+    return DataFieldInfo.getIconDrawableForType(_values[index], null);
   }
 
-  function getIndex(value as Number) as Number {
-    return mValues.indexOf(value);
+  function getIndex(value as FieldType) as Number {
+    return _values.indexOf(value);
   }
 
   function getSize() as Number {
-    return mValues.size();
+    return _values.size();
+  }
+}
+
+class ColorFactory extends ValueHolder {
+  private var _colors as Array<Number>;
+
+  function initialize(settingsId as String) {
+    _colors = ColorPalette.colors();
+    mSelectionIndex = getIndex(Properties.getValue(settingsId) as Number);
+    ValueHolder.initialize(settingsId, {});
+  }
+
+  protected function getTextValue(index as Number) as String {
+    return Settings.resource(ColorPalette.labels()[index]).toString();
+  }
+
+  function getSettingsValue(index as Number) as Number {
+    return _colors[index];
+  }
+
+  function getIconDrawable(index as Number) as Drawable? {
+    return new ColorSwatchDrawable(_colors[index]);
+  }
+
+  //! colors outside the palette focus the first entry
+  function getIndex(value as Number) as Number {
+    var index = _colors.indexOf(value);
+    return index < 0 ? 0 : index;
+  }
+
+  function getSize() as Number {
+    return _colors.size();
   }
 }
 
 class NumberFactory extends ValueHolder {
-  hidden var mStart as Number;
-  hidden var mStop as Number;
-  hidden var mIncrement as Number;
-
-  hidden var mFormatString as String;
+  private var _start as Number;
+  private var _stop as Number;
+  private var _increment as Number;
+  private var _formatString as String;
 
   function initialize(
     start as Number,
@@ -205,33 +218,31 @@ class NumberFactory extends ValueHolder {
         :prefix as String,
         :suffix as String,
         :format as String,
+        :initialIndex as Number,
       }?
   ) {
-    mStart = start;
-    mStop = stop;
-    mIncrement = increment;
-    mSelectionIndex = getIndex(Properties.getValue(settingsId) as Number);
+    _start = start;
+    _stop = stop;
+    _increment = increment;
+    if (options != null && options.hasKey(:initialIndex)) {
+      mSelectionIndex = options[:initialIndex] as Number;
+    } else {
+      mSelectionIndex = getIndex(Properties.getValue(settingsId) as Number);
+    }
 
     if (options == null) {
       options = {};
     }
-    mFormatString = options.hasKey(:format) ? options[:format] : "%d";
-
-    options[:size] = method(:getSize);
-    options[:index] = method(:getIndex);
-    options[:textValue] = method(:getTextValue);
-    options[:settingsValue] = method(:getSettingsValue);
-    options[:iconDrawable] = method(:getIconDrawable);
-
+    _formatString = options.hasKey(:format) ? options[:format] : "%d";
     ValueHolder.initialize(settingsId, options);
   }
 
   protected function getTextValue(index as Number) as String {
-    return getSettingsValue(index).format(mFormatString);
+    return getSettingsValue(index).format(_formatString);
   }
 
   function getSettingsValue(index as Number) as Number {
-    return mStart + index * mIncrement;
+    return _start + index * _increment;
   }
 
   function getIconDrawable(index as Number) as Drawable? {
@@ -239,10 +250,12 @@ class NumberFactory extends ValueHolder {
   }
 
   function getIndex(value as Number) as Number {
-    return (value - mStart) / mIncrement;
+    var rawIndex = (value - _start) / _increment;
+    var alignedIndex = Math.round(rawIndex).toNumber();
+    return clamp(alignedIndex, 0, getSize() - 1).toNumber();
   }
 
   function getSize() as Number {
-    return (mStop - mStart) / mIncrement + 1;
+    return (_stop - _start) / _increment + 1;
   }
 }

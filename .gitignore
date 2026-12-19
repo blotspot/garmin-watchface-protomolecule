@@ -4,3 +4,9 @@
 *.iml
 *.code-workspace
 .vscode
+.fonts
+.venv
+__pycache__
+_assets
+_tools
+_py_tests

@@ -3,10 +3,14 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
 import DataFieldInfo;
+import Config;
 
 class DataFieldDrawable extends WatchUi.Drawable {
-  hidden var mFieldId as Number;
-  hidden var mLastInfo as DataFieldProperties? = null;
+  protected var mFieldId as FieldId;
+  protected var mLastInfo as DataFieldProperties? = null;
+
+  (:onPressComplication)
+  protected var mHitbox as { :x as Numeric, :y as Numeric, :width as Numeric, :height as Numeric }?;
 
   function initialize(
     params as
@@ -17,7 +21,7 @@ class DataFieldDrawable extends WatchUi.Drawable {
         :width as Numeric,
         :height as Numeric,
         :visible as Boolean,
-        :fieldId as Number,
+        :fieldId as FieldId,
       }
   ) {
     mFieldId = params[:fieldId];
@@ -28,11 +32,44 @@ class DataFieldDrawable extends WatchUi.Drawable {
     mLastInfo = DataFieldInfo.getInfoForField(mFieldId);
   }
 
-  function drawPartialUpdate(dc, drawCallback as Method) {
+  (:mipDisplay)
+  function partialUpdate(dc) {
     var currentInfo = DataFieldInfo.getInfoForField(mFieldId);
     if (currentInfo != null && !currentInfo.equals(mLastInfo)) {
       mLastInfo = currentInfo;
-      drawCallback.invoke(dc, true); // invoke `update(dc)` method of child class
+      drawDataField(dc, true);
     }
+  }
+
+  protected function drawDataField(dc, partial as Boolean) {
+    $.saveSetAntiAlias(dc, true);
+    self.drawDataField(dc, partial);
+    if (self has :mHitbox && mHitbox != null && self has :drawHitbox) {
+      drawHitbox(dc);
+    }
+    $.saveSetAntiAlias(dc, false);
+  }
+
+  (:debug,:onPressComplication)
+  protected function drawHitbox(dc) {
+    dc.setPenWidth(1);
+    dc.setColor(Graphics.COLOR_BLUE, Graphics.COLOR_TRANSPARENT);
+    dc.drawRoundedRectangle(mHitbox[:x], mHitbox[:y], mHitbox[:width], mHitbox[:height], Settings.ICON_SIZE * 0.5);
+  }
+
+  (:onPressComplication)
+  protected function isInHitbox(x as Number, y as Number) as Boolean {
+    return isPointInHitbox(mHitbox, x, y);
+  }
+
+  (:onPressComplication)
+  public function getComplicationForCoordinates(x as Number, y as Number) as Toybox.Complications.Id? {
+    if (mLastInfo != null && isInHitbox(x, y)) {
+      var complicationType = mLastInfo.getComplicationType();
+      if (complicationType != null && complicationType != Toybox.Complications.COMPLICATION_TYPE_INVALID) {
+        return new Complications.Id(complicationType);
+      }
+    }
+    return null;
   }
 }

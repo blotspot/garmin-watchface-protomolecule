@@ -1,0 +1,14 @@
+<settings>
+  <setting propertyKey="@Properties.showBackgroundImage" title="@Strings.SettingsBackgroundImageTitle">
+    <settingConfig type="boolean" required="true"/>
+  </setting>
+
+  <setting propertyKey="@Properties.customBackgroundImage" title="@Strings.SettingsCustomBackgroundImageTitle">
+    <settingConfig type="list">
+      <listEntry value="0">@Strings.ThemeExpanse</listEntry>
+      <listEntry value="1">@Strings.ThemeEarth</listEntry>
+      <listEntry value="2">@Strings.ThemeMars</listEntry>
+      <listEntry value="3">@Strings.ThemeBelt</listEntry>
+    </settingConfig>
+  </setting>
+</settings>

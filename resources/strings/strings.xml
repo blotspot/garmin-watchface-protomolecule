@@ -4,15 +4,16 @@
 
   <string id="LayoutOrbit">Orbit (6 Data Fields)</string>
   <string id="LayoutOrbitItem">Orbit</string>
-  <string id="LayoutOrbitItemSub">6 Data Fields</string>
   <string id="LayoutCircles">Circles (8 Data Fields)</string>
   <string id="LayoutCirclesItem">Circles</string>
-  <string id="LayoutCirclesItemSub">8 Data Fields</string>
-
+  <string id="LayoutVoid">Void (4 Data Fields)</string>
+  <string id="LayoutVoidItem">Void</string>
+  
   <string id="ThemeExpanse">Expanse</string>
   <string id="ThemeEarth">UN</string>
   <string id="ThemeMars">MCR</string>
   <string id="ThemeBelt">Belt</string>
+  <string id="ThemeCustom">Custom</string>
 
   <string id="GenericSettingsGroupTitle">General Settings</string>
   <string id="SettingsChooseLayoutTitle">Choose Layout</string>
@@ -40,15 +41,13 @@
   <string id="ToggleMenuActiveHeartrateLabel">Update Heartrate</string>
   <string id="ToggleMenuActiveHeartrateEnabled">10 sec</string>
   <string id="ToggleMenuActiveHeartrateDisabled">1 min</string>
-  <string id="ToggleMenuRemainingArcLabel">Draw arc</string>
-  <string id="ToggleMenuRemainingArcEnabled">Unfinished grey</string>
-  <string id="ToggleMenuRemainingArcDisabled">Completed only</string>
   <string id="ToggleMenuShowAmPmLabel">Show AM / PM</string>
-  <string id="ToggleMenuSleepTimeLayoutLabel">SleepTime Layout</string>
+  <string id="ToggleMenuSleepTimeLayoutLabel">Use sleep Layout</string>
   <string id="ToggleMenuEnabled">On</string>
   <string id="ToggleMenuDisabled">Off</string>
   
   <string id="SettingsLayoutSettingsTitle">Layout Settings</string>
+  <string id="SettingsTimeSettingsTitle">Date and Time Settings</string>
   <string id="SettingsSleepLayoutSettingsTitle">Sleep Layout Settings</string>
   <string id="SettingsOrbitLayoutGroupTitle">Orbit Layout Settings</string>
   <string id="SettingsOrbitIndicatorTextTitle">[Orbit] Show Text for primary DataFields</string>
@@ -61,11 +60,13 @@
   <string id="ODSettingsRightOrbitTitle">Right Indicator</string>
   
   <string id="SettingsCirclesLayoutGroupTitle">Circles Layout Settings</string>
+  <string id="SettingsVoidLayoutGroupTitle">Void Layout Settings</string>
   <string id="SettingsOuterTitle">[Circles] Outer Indicator</string>
   <string id="SettingsUpper1Title">[Circles] Upper Left Indicator</string>
   <string id="SettingsUpper2Title">[Circles] Upper Right Indicator</string>
   <string id="SettingsLower1Title">[Circles] Lower Left Indicator</string>
   <string id="SettingsLower2Title">[Circles] Lower Right Indicator</string>
+  <string id="SettingsVoidUpperTitle">[Void] Upper Indicator</string>
   
   <string id="ODSettingsOuterTitle">Outer Indicator</string>
   <string id="ODSettingsUpper1Title">Upper Left Indicator</string>
@@ -84,7 +85,7 @@
   
   <string id="ODSettingsSleepModeDFUpTitle">DF Date Line</string>
   
-  <string id="NoDataField">Nothing</string>
+  <string id="NoDataField">Don't show</string>
   <string id="DataFieldSteps">Steps</string>
   <string id="DataFieldBattery">Battery</string>
   <string id="DataFieldCalories">Calories</string>
@@ -119,4 +120,30 @@
   <string id="DateWeek5">Thu</string>
   <string id="DateWeek6">Fri</string>
   <string id="DateWeek7">Sat</string>
+
+  <string id="SettingsCustomColorsTitle">Custom Colors</string>
+  <string id="SettingsCustomPrimaryTitle">[Custom Theme] Primary Color</string>
+  <string id="SettingsCustomSecondary1Title">[Custom Theme] Secondary Color 1</string>
+  <string id="SettingsCustomSecondary2Title">[Custom Theme] Secondary Color 2</string>
+  <string id="ODSettingsCustomPrimaryTitle">Primary</string>
+  <string id="ODSettingsCustomSecondary1Title">Secondary 1</string>
+  <string id="ODSettingsCustomSecondary2Title">Secondary 2</string>
+
+  <string id="ColorWhite">White</string>
+  <string id="ColorLightGray">Light Gray</string>
+  <string id="ColorRed">Red</string>
+  <string id="ColorDarkRed">Dark Red</string>
+  <string id="ColorOrange">Orange</string>
+  <string id="ColorAmber">Amber</string>
+  <string id="ColorYellow">Yellow</string>
+  <string id="ColorLime">Lime</string>
+  <string id="ColorGreen">Green</string>
+  <string id="ColorDarkGreen">Dark Green</string>
+  <string id="ColorMint">Mint</string>
+  <string id="ColorCyan">Cyan</string>
+  <string id="ColorSkyBlue">Sky Blue</string>
+  <string id="ColorBlue">Blue</string>
+  <string id="ColorPurple">Purple</string>
+  <string id="ColorMagenta">Magenta</string>
+  <string id="ColorPink">Pink</string>
 </strings>

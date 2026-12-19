@@ -4,21 +4,23 @@
   
   <string id="LayoutOrbit">Orbite (6 Champs de Données)</string>
   <string id="LayoutOrbitItem">Orbite</string>
-  <string id="LayoutOrbitItemSub">6 Champs de Données</string>
   <string id="LayoutCircles">Cercles (8 Champs de Données)</string>
   <string id="LayoutCirclesItem">Cercles</string>
-  <string id="LayoutCirclesItemSub">8 Champs de Données</string>
-
+  <string id="LayoutVoid">Vide (4 Champs de Données)</string>
+  <string id="LayoutVoidItem">Vide</string>
+  
   <string id="ThemeExpanse">Expanse</string>
   <string id="ThemeEarth">ONU</string>
   <string id="ThemeMars">MCR</string>
   <string id="ThemeBelt">Ceinture</string>
+  <string id="ThemeCustom">Personnalisé</string>
 
   <string id="GenericSettingsGroupTitle">Paramètres Généraux</string>
   <string id="SettingsChooseLayoutTitle">Choisir la Disposition</string>
   <string id="SettingsLayoutTitle">Disposition</string>
   <string id="SettingsChooseThemeTitle">Choisir le Thème</string>
   <string id="SettingsThemeTitle">Thème</string>
+  <string id="SettingsTimeSettingsTitle">Paramètres Date et Temps</string>
   <string id="SettingsShowSecondsTitle">Afficher les Secondes</string>
   <string id="SettingsShowMeridiemTitle">Afficher AM/PM en format 12 Heures</string>
   <string id="SettingsShowRemainingIndicator">Afficher la Partie Restante de l'Indicateur</string>
@@ -40,9 +42,6 @@
   <string id="ToggleMenuActiveHeartrateLabel">Mise à jour de la Fréquence Cardiaque</string>
   <string id="ToggleMenuActiveHeartrateEnabled">10 sec</string>
   <string id="ToggleMenuActiveHeartrateDisabled">1 min</string>
-  <string id="ToggleMenuRemainingArcLabel">Tracer l'arc</string>
-  <string id="ToggleMenuRemainingArcEnabled">Inachevé gris</string>
-  <string id="ToggleMenuRemainingArcDisabled">Complet uniquement</string>
   <string id="ToggleMenuShowAmPmLabel">Afficher AM / PM</string>
   <string id="ToggleMenuSleepTimeLayoutLabel">Disposition Sommeil</string>
   <string id="ToggleMenuEnabled">Activé</string>
@@ -61,11 +60,13 @@
   <string id="ODSettingsRightOrbitTitle">Indicateur Droit</string>
 
   <string id="SettingsCirclesLayoutGroupTitle">Paramètres de Disposition Cercles</string>
+  <string id="SettingsVoidLayoutGroupTitle">Paramètres de Disposition Vide</string>
   <string id="SettingsOuterTitle">[Cercles] Indicateur Extérieur</string>
   <string id="SettingsUpper1Title">[Cercles] Indicateur Supérieur Gauche</string>
   <string id="SettingsUpper2Title">[Cercles] Indicateur Supérieur Droit</string>
   <string id="SettingsLower1Title">[Cercles] Indicateur Inférieur Gauche</string>
   <string id="SettingsLower2Title">[Cercles] Indicateur Inférieur Droit</string>
+  <string id="SettingsVoidUpperTitle">[Vide] Indicateur Supérieur</string>
 
   <string id="ODSettingsOuterTitle">Indicateur Extérieur</string>
   <string id="ODSettingsUpper1Title">Indicateur Supérieur Gauche</string>
@@ -119,4 +120,30 @@
   <string id="DateWeek5">Jeu</string>
   <string id="DateWeek6">Ven</string>
   <string id="DateWeek7">Sam</string>
+
+  <string id="SettingsCustomColorsTitle">Couleurs Personnalisées</string>
+  <string id="SettingsCustomPrimaryTitle">[Thème Personnalisé] Couleur Principale</string>
+  <string id="SettingsCustomSecondary1Title">[Thème Personnalisé] Couleur Secondaire 1</string>
+  <string id="SettingsCustomSecondary2Title">[Thème Personnalisé] Couleur Secondaire 2</string>
+  <string id="ODSettingsCustomPrimaryTitle">Principale</string>
+  <string id="ODSettingsCustomSecondary1Title">Secondaire 1</string>
+  <string id="ODSettingsCustomSecondary2Title">Secondaire 2</string>
+
+  <string id="ColorWhite">Blanc</string>
+  <string id="ColorLightGray">Gris Clair</string>
+  <string id="ColorRed">Rouge</string>
+  <string id="ColorDarkRed">Rouge Foncé</string>
+  <string id="ColorOrange">Orange</string>
+  <string id="ColorAmber">Ambre</string>
+  <string id="ColorYellow">Jaune</string>
+  <string id="ColorLime">Citron Vert</string>
+  <string id="ColorGreen">Vert</string>
+  <string id="ColorDarkGreen">Vert Foncé</string>
+  <string id="ColorMint">Menthe</string>
+  <string id="ColorCyan">Cyan</string>
+  <string id="ColorSkyBlue">Bleu Ciel</string>
+  <string id="ColorBlue">Bleu</string>
+  <string id="ColorPurple">Violet</string>
+  <string id="ColorMagenta">Magenta</string>
+  <string id="ColorPink">Rose</string>
 </strings>

@@ -5,103 +5,110 @@ import Toybox.Graphics;
 import Toybox.System;
 
 class ProtomoleculeFaceView extends WatchUi.WatchFace {
-  hidden var mLastBIPModeState as Boolean;
-  hidden var mLastSleepLayoutState as Boolean;
-  hidden var mActiveDefaultLayout as Number?;
+  private var _lastBIPModeState as Boolean;
+  private var _lastSleepLayoutState as Boolean = false;
+  private var _activeDefaultLayout as Config.Layout;
 
-  hidden var mNoProgress1 as SecondaryDataField?;
-  hidden var mNoProgress2 as SecondaryDataField?;
-  hidden var mNoProgress3 as SecondaryDataField?;
+  private var _currentLayout as Array<WatchUi.Drawable>?;
 
-  hidden var mDataFieldUpdateCounter = 0;
-
-  hidden var mSettings;
+  (:mipDisplay)
+  protected var _dataFieldUpdateCounter = 0;
 
   function initialize() {
-    mLastBIPModeState = Settings.burnInProtectionMode;
-    mLastSleepLayoutState = Settings.useSleepTimeLayout();
+    _lastBIPModeState = Settings.burnInProtectionMode;
+    _activeDefaultLayout = Properties.getValue("layout") as Config.Layout;
     WatchFace.initialize();
   }
 
   function chooseLayout(dc, onLayoutCall) {
     if (onLayoutCall) {
-      if (Log.isDebugEnabled()) {
+      if (Log has :debug) {
         Log.debug("onLayoutCall");
       }
       return chooseLayoutByPriority(dc);
     }
-    if (mLastBIPModeState != Settings.burnInProtectionMode) {
-      if (Log.isDebugEnabled()) {
+    if (_lastBIPModeState != Settings.burnInProtectionMode) {
+      if (Log has :debug) {
         Log.debug("enter / exit low power mode triggered");
       }
-      mLastBIPModeState = Settings.burnInProtectionMode;
+      _lastBIPModeState = Settings.burnInProtectionMode;
       return chooseLayoutByPriority(dc);
     }
-    if (mLastSleepLayoutState != Settings.useSleepTimeLayout()) {
-      if (Log.isDebugEnabled()) {
+    if (_lastSleepLayoutState != Settings.useSleepTimeLayout()) {
+      if (Log has :debug) {
         Log.debug("sleep / wake time event triggered (and not in legacy BIP mode)");
       }
-      mLastSleepLayoutState = Settings.useSleepTimeLayout();
+      _lastSleepLayoutState = Settings.useSleepTimeLayout();
       return chooseLayoutByPriority(dc);
     }
-    if (mActiveDefaultLayout != Properties.getValue("layout")) {
-      if (Log.isDebugEnabled()) {
+    if (_activeDefaultLayout != Properties.getValue("layout")) {
+      if (Log has :debug) {
         Log.debug("layout switch triggered");
       }
-      mActiveDefaultLayout = Properties.getValue("layout") as Number;
+      _activeDefaultLayout = Properties.getValue("layout") as Config.Layout;
       return chooseLayoutByPriority(dc);
     }
     return null;
   }
 
-  hidden function chooseLayoutByPriority(dc) {
-    // Prio 1: Legacy BIP (pixes cycling)
-    if (Settings.burnInProtectionMode && !Settings.hasDisplayMode) {
-      if (Log.isDebugEnabled()) {
+  protected function chooseLayoutByPriority(dc) {
+    var layoutPriority = getLayoutPriority(
+      Settings.burnInProtectionMode,
+      Settings.HAS_DISPLAY_MODE,
+      Settings.useSleepTimeLayout(),
+      _activeDefaultLayout
+    );
+
+    if (layoutPriority == Config.LAYOUT_BIP) {
+      if (Log has :debug) {
         Log.debug("set burn-in protection layout (AMOLEDs below API 5)");
       }
-      return Rez.Layouts.BurnInProtectionLayout(dc);
-    }
-    // Prio 2: Sleep Time (when enabled in settings)
-    if (Settings.useSleepTimeLayout()) {
-      if (Log.isDebugEnabled()) {
+      _currentLayout = Rez.Layouts.BurnInProtectionLayout(dc);
+    } else if (layoutPriority == Config.LAYOUT_SLEEP) {
+      if (Log has :debug) {
         Log.debug("set sleep time layout");
       }
-      return Rez.Layouts.SleepLayout(dc);
-    }
-    // Prio 3: AMOLED Low Power Mode (<10% luminance)
-    if (Settings.burnInProtectionMode && Settings.hasDisplayMode) {
-      if (Log.isDebugEnabled()) {
+      _lastSleepLayoutState = true;
+      _currentLayout = Rez.Layouts.SleepLayout(dc);
+    } else if (layoutPriority == Config.LAYOUT_LPM) {
+      if (Log has :debug) {
         Log.debug("set low power mode layout (AMOLEDs above API 5)");
       }
-      return Rez.Layouts.LowPowerModeLayout(dc);
+      _currentLayout = Rez.Layouts.LowPowerModeLayout(dc);
+    } else {
+      if (Log has :debug) {
+        Log.debug("set default layout");
+      }
+      if (_activeDefaultLayout == Config.LAYOUT_ORBIT) {
+        _currentLayout = Rez.Layouts.OrbitLayout(dc);
+      } else if (_activeDefaultLayout == Config.LAYOUT_VOID) {
+        _currentLayout = Rez.Layouts.VoidLayout(dc);
+      } else {
+        _currentLayout = Rez.Layouts.CirclesLayout(dc);
+      }
     }
-    // Finally: Choose default layout
-    if (Log.isDebugEnabled()) {
-      Log.debug("set default layout");
-    }
-    return mActiveDefaultLayout == 0 ? Rez.Layouts.OrbitLayout(dc) : Rez.Layouts.CirclesLayout(dc);
+
+    return _currentLayout;
   }
 
   // Load your resources here
   function onLayout(dc) {
-    Settings.loadProperties();
+    Settings.determineSleepTime();
     setLayout(chooseLayout(dc, true));
-    getDrawableDataFields();
   }
 
   // Called when this View is brought to the foreground. Restore
   // the state of this View and prepare it to be shown. This includes
   // loading resources into memory.
   function onShow() {
-    if (Log.isDebugEnabled()) {
+    if (Log has :debug) {
       Log.debug("onShow");
     }
   }
 
   // Update the view
   function onUpdate(dc) {
-    saveClearClip(dc);
+    $.saveClearClip(dc);
     // Call the parent onUpdate function to redraw the layout
     var layout = chooseLayout(dc, false);
     if (layout != null) {
@@ -115,7 +122,7 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
   // state of this View here. This includes freeing resources from
   // memory.
   function onHide() {
-    if (Log.isDebugEnabled()) {
+    if (Log has :debug) {
       Log.debug("onHide");
     }
     Settings.purge();
@@ -124,13 +131,13 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
   // The user has just looked at their watch. Timers and animations may be started here.
   function onExitSleep() {
     if (requiresBurnInProtection()) {
-      if (Log.isDebugEnabled()) {
+      if (Log has :debug) {
         Log.debug("onExitSleep burnInProtectionMode");
       }
       Settings.burnInProtectionMode = false;
       WatchUi.requestUpdate();
     }
-    if (Log.isDebugEnabled()) {
+    if (Log has :debug) {
       Log.debug("onExitSleep lowPowerMode");
     }
     Settings.lowPowerMode = false;
@@ -138,53 +145,107 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
 
   // Terminate any active timers and prepare for slow updates.
   function onEnterSleep() {
-    mDataFieldUpdateCounter = 0;
+    if (self has :_dataFieldUpdateCounter) {
+      _dataFieldUpdateCounter = 0;
+    }
     if (requiresBurnInProtection()) {
-      if (Log.isDebugEnabled()) {
+      if (Log has :debug) {
         Log.debug("onEnterSleep burnInProtectionMode");
       }
       Settings.burnInProtectionMode = true;
       WatchUi.requestUpdate();
     }
-    if (Log.isDebugEnabled()) {
+    if (Log has :debug) {
       Log.debug("onEnterSleep lowPowerMode");
     }
     Settings.lowPowerMode = true;
   }
 
+  (:mipDisplay)
   function onPartialUpdate(dc) {
-    if (!Settings.isSleepTime && Properties.getValue("activeHeartrate")) {
-      mDataFieldUpdateCounter += 1;
-      mDataFieldUpdateCounter = mDataFieldUpdateCounter % 10;
-      if (mDataFieldUpdateCounter == 0) {
-        if (mNoProgress1 != null) {
-          mNoProgress1.partialUpdate(dc);
-        }
-        if (mNoProgress2 != null) {
-          mNoProgress2.partialUpdate(dc);
-        }
-        if (mNoProgress3 != null) {
-          mNoProgress3.partialUpdate(dc);
+    if (!Settings.useSleepTimeLayout() && Properties.getValue("activeHeartrate")) {
+      _dataFieldUpdateCounter += 1;
+      _dataFieldUpdateCounter = _dataFieldUpdateCounter % 10;
+
+      if (_dataFieldUpdateCounter == 0) {
+        for (var i = 0; i < _currentLayout.size(); i += 1) {
+          var drawable = _currentLayout[i];
+          if (drawable instanceof SecondaryDataField) {
+            (drawable as SecondaryDataField).partialUpdate(dc);
+          }
         }
       }
     }
   }
 
-  hidden function _settings() as DeviceSettings {
-    if (mSettings == null) {
-      mSettings = System.getDeviceSettings();
+  function getCurrentLayout() as Array<WatchUi.Drawable> {
+    return _currentLayout;
+  }
+
+  private var _deviceSettings;
+
+  private function _settings() as DeviceSettings {
+    if (_deviceSettings == null) {
+      _deviceSettings = System.getDeviceSettings();
     }
-    return mSettings;
+    return _deviceSettings;
   }
 
   //! check if watch requires burn-in protection (AMOLED)
-  hidden function requiresBurnInProtection() as Boolean {
+  protected function requiresBurnInProtection() as Boolean {
     return _settings() has :requiresBurnInProtection && _settings().requiresBurnInProtection;
   }
+}
 
-  hidden function getDrawableDataFields() {
-    mNoProgress1 = findDrawableById("NoProgressDataField1");
-    mNoProgress2 = findDrawableById("NoProgressDataField2");
-    mNoProgress3 = findDrawableById("NoProgressDataField3");
+import Toybox.Complications;
+
+(:onPressComplication)
+class ProtomoleculeFaceViewDelegate extends WatchUi.WatchFaceDelegate {
+  private var _view as ProtomoleculeFaceView;
+
+  function initialize(view as ProtomoleculeFaceView) {
+    WatchFaceDelegate.initialize();
+    _view = view;
+  }
+
+  function onPress(clickEvent as WatchUi.ClickEvent) as Boolean {
+    if (!Settings.useSleepTimeLayout() && !Settings.lowPowerMode) {
+      var coordinates = clickEvent.getCoordinates();
+      var drawables = _view.getCurrentLayout();
+
+      for (var i = 0; i < drawables.size(); i += 1) {
+        var drawable = drawables[i];
+        if (drawable instanceof DataFieldDrawable || drawable instanceof DateAndTime) {
+          try {
+            var complicationId = drawable.getComplicationForCoordinates(coordinates[0], coordinates[1]);
+            if (complicationId != null) {
+              startGlance(complicationId);
+              return true;
+            }
+          } catch (error) {
+            if (Log has :debug) {
+              Log.debug("Could not handle onPress. Error: " + error.getErrorMessage());
+            }
+            return false;
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  (:debug)
+  private function startGlance(complicationId) {
+    try {
+      var c = Complications.getComplication(complicationId);
+      Log.debug("Clicked complication: " + c.longLabel);
+    } catch (e) {
+      Log.debug("Eror on " + complicationId);
+    }
+  }
+
+  (:release)
+  private function startGlance(complicationId) {
+    Complications.exitTo(complicationId);
   }
 }

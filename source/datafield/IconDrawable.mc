@@ -4,48 +4,45 @@ import Toybox.Application;
 import Toybox.Lang;
 
 class IconDrawable extends WatchUi.Drawable {
-  hidden var mIcon as String?;
-  hidden var mOffestY as Boolean;
+  protected var mIcon as String?;
 
-  function initialize(identifier as Number, icon as String?, offsetY as Boolean) {
+  function initialize(identifier as Number, icon as String?) {
     mIcon = icon;
-    mOffestY = offsetY;
 
     Drawable.initialize({ :identifier => identifier });
   }
 
+  //! draws a text resource icon centered on given x, y coordinates
+  //! @param atLocX center x position
+  //! @param atLocY center y position
   //! manual (DataField) call
   function drawAt(dc, atLocX as Numeric, atLocY as Numeric) {
     if (mIcon != null) {
-      saveSetAntiAlias(dc, true);
+      $.saveSetAntiAlias(dc, true);
       locX = atLocX;
-      locY = mOffestY ? atLocY + Settings.iconSize * 0.1 : atLocY;
+      locY = atLocY;
       drawInternal(dc);
-      saveSetAntiAlias(dc, false);
+      $.saveSetAntiAlias(dc, false);
     }
   }
 
-  //! system call
+  //! ovveride system call
   function draw(dc) {
     if (mIcon != null) {
       locX = dc.getWidth() / 2;
       locY = dc.getHeight() / 2;
-      saveSetAntiAlias(dc, true);
-      dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-      dc.fillCircle(locX, locY, Math.floor(Settings.iconSize) - 1);
+      $.saveSetAntiAlias(dc, true);
+      dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_TRANSPARENT);
+      dc.fillCircle(locX, locY, Math.floor(Settings.ICON_SIZE) - 1);
       dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
       drawInternal(dc);
-      saveSetAntiAlias(dc, false);
+      $.saveSetAntiAlias(dc, false);
     }
   }
 
-  function resetOffset() {
-    mOffestY = false;
-  }
-
-  hidden function drawInternal(dc) {
+  private function drawInternal(dc) {
     var font = Settings.resource(Rez.Fonts.IconsFont);
-    dc.drawText(locX, locY, font, mIcon, 1 | 4);
+    dc.drawText(locX, locY, font, mIcon, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
   }
 
   function equals(other) as Boolean {

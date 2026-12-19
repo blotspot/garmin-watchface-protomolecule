@@ -1,0 +1,6 @@
+{
+  "tabWidth": 2,
+  "arrowParens": "avoid",
+  "printWidth": 120,
+  "trailingComma": "es5"
+}
