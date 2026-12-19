@@ -40,18 +40,17 @@ class OptionsMenu2Delegate extends WatchUi.Menu2InputDelegate {
 
 //! picking the custom theme opens the custom colors menu
 class ThemeOptionsMenu2Delegate extends OptionsMenu2Delegate {
-  var _colorsMenu as Menu2;
-  var _settingsDelegate as Menu2InputDelegate;
-  function initialize(parent as MenuItem, colorsMenu as Menu2, settingsDelegate as Menu2InputDelegate) {
+  var _settingsDelegate as ProtomoleculeSettingsDelegate;
+  function initialize(parent as MenuItem, settingsDelegate as ProtomoleculeSettingsDelegate) {
     OptionsMenu2Delegate.initialize(parent);
-    _colorsMenu = colorsMenu;
     _settingsDelegate = settingsDelegate;
   }
 
   function onSelect(item as WatchUi.MenuItem) {
     OptionsMenu2Delegate.onSelect(item);
     if (holder.getSettingsValue(item.getId() as Number) == Config.THEME_CUSTOM) {
-      WatchUi.pushView(_colorsMenu, _settingsDelegate, WatchUi.SLIDE_LEFT);
+      var menu = _settingsDelegate.getCustomColorsMenu();
+      WatchUi.pushView(menu, _settingsDelegate, WatchUi.SLIDE_LEFT);
     }
   }
 }

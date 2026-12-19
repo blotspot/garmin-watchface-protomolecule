@@ -255,7 +255,7 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
     WatchUi.pushView(menu, self, WatchUi.SLIDE_LEFT);
   }
 
-  private function getCustomColorsMenu() as WatchUi.Menu2 {
+  function getCustomColorsMenu() as WatchUi.Menu2 {
     var menu = new WatchUi.Menu2({
       :title => Settings.resource(Rez.Strings.SettingsCustomColorsTitle),
     });
@@ -277,6 +277,7 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
         )
       );
     }
+
     return menu;
   }
 
@@ -443,7 +444,7 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       );
     }
     if ("theme".equals(id)) {
-      options = new ThemeOptionsMenu2Delegate(item, getCustomColorsMenu(), self);
+      options = new ThemeOptionsMenu2Delegate(item, self);
       options.holder = new FixedValuesFactory(
         [
           $.getThemeString(Config.THEME_EXPANSE),
