@@ -131,7 +131,13 @@ class OrbitDataField extends DataFieldDrawable {
 
     if (_showText && mLastInfo.text != null) {
       y += Settings.ICON_SIZE;
-      dc.drawText(x, y - 1, Settings.resource(Rez.Fonts.SecondaryIndicatorFont), mLastInfo.text, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+      dc.drawText(
+        x,
+        y - 1,
+        Settings.resource(Rez.Fonts.SecondaryIndicatorFont),
+        mLastInfo.text,
+        Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER
+      );
     }
   }
 

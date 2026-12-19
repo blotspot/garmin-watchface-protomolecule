@@ -37,7 +37,6 @@
     <param name="position">2</param>
     <param name="x">0.168</param>
     <param name="y">0.31</param>
-    <param name="color">Config.COLOR_PRIMARY</param>
     <param name="drawHeight">dc.getHeight()</param>
     <param name="drawWidth">dc.getWidth()</param>
   </drawable>

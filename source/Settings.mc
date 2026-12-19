@@ -37,13 +37,27 @@ module Settings {
     var current = System.getClockTime();
     current = new Time.Duration(current.hour * 3600 + current.min * 60);
     if (Log has :debug) {
-      Log.debug("Sleep Time: " + (profile.sleepTime.value() / 3600).format(Format.INT_ZERO) + ":" + ((profile.sleepTime.value() % 3600) / 60).format(Format.INT_ZERO));
-      Log.debug("Wake Time: " + (profile.wakeTime.value() / 3600).format(Format.INT_ZERO) + ":" + ((profile.wakeTime.value() % 3600) / 60).format(Format.INT_ZERO));
+      Log.debug(
+        "Sleep Time: " +
+          (profile.sleepTime.value() / 3600).format(Format.INT_ZERO) +
+          ":" +
+          ((profile.sleepTime.value() % 3600) / 60).format(Format.INT_ZERO)
+      );
+      Log.debug(
+        "Wake Time: " +
+          (profile.wakeTime.value() / 3600).format(Format.INT_ZERO) +
+          ":" +
+          ((profile.wakeTime.value() % 3600) / 60).format(Format.INT_ZERO)
+      );
     }
     Settings.isSleepTime = isWithinSleepWindow(current, profile.sleepTime, profile.wakeTime);
   }
 
-  function isWithinSleepWindow(current as Time.Duration, sleepTime as Time.Duration, wakeTime as Time.Duration) as Boolean {
+  function isWithinSleepWindow(
+    current as Time.Duration,
+    sleepTime as Time.Duration,
+    wakeTime as Time.Duration
+  ) as Boolean {
     if (wakeTime.lessThan(sleepTime)) {
       return current.greaterThan(sleepTime) || current.lessThan(wakeTime);
     }

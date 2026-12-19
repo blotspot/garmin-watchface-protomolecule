@@ -24,13 +24,15 @@ function testLayoutPriorityPrecedence(logger as Test.Logger) as Boolean {
   var voidLowPower = getLayoutPriority(true, true, false, Config.LAYOUT_VOID);
   var voidLegacyBip = getLayoutPriority(true, false, false, Config.LAYOUT_VOID);
   logger.debug("Layout priority checks");
-  return legacyBip == Config.LAYOUT_BIP
-    && sleepMode == Config.LAYOUT_SLEEP
-    && lowPower == Config.LAYOUT_LPM
-    && defaultLayout == Config.LAYOUT_ORBIT
-    && voidLayout == Config.LAYOUT_VOID
-    && voidLowPower == Config.LAYOUT_LPM
-    && voidLegacyBip == Config.LAYOUT_BIP;
+  return (
+    legacyBip == Config.LAYOUT_BIP &&
+    sleepMode == Config.LAYOUT_SLEEP &&
+    lowPower == Config.LAYOUT_LPM &&
+    defaultLayout == Config.LAYOUT_ORBIT &&
+    voidLayout == Config.LAYOUT_VOID &&
+    voidLowPower == Config.LAYOUT_LPM &&
+    voidLegacyBip == Config.LAYOUT_BIP
+  );
 }
 
 (:test)
@@ -47,9 +49,7 @@ function testNumberFactoryConversionRoundTrip(logger as Test.Logger) as Boolean 
   var first = factory.getSettingsValue(0);
   var middle = factory.getSettingsValue(2);
   var last = factory.getSettingsValue(4);
-  var roundTrip = factory.getIndex(first) == 0
-    && factory.getIndex(middle) == 2
-    && factory.getIndex(last) == 4;
+  var roundTrip = factory.getIndex(first) == 0 && factory.getIndex(middle) == 2 && factory.getIndex(last) == 4;
   logger.debug("Number factory conversion checks");
   return factory.getSize() == 5 && first == 50 && middle == 70 && last == 90 && roundTrip;
 }
@@ -58,10 +58,12 @@ function testNumberFactoryConversionRoundTrip(logger as Test.Logger) as Boolean 
 function testFixedValuesFactoryConversion(logger as Test.Logger) as Boolean {
   var factory = new FixedValuesFactory(["one", "two", "three"], "testFixedValuesFactory", { :initialIndex => 0 });
   logger.debug("Fixed values factory conversion checks");
-  return factory.getSize() == 3
-    && factory.getIndex("two") == 1
-    && factory.getSettingsValue(2) == 2
-    && factory.getLabel(1).equals("two");
+  return (
+    factory.getSize() == 3 &&
+    factory.getIndex("two") == 1 &&
+    factory.getSettingsValue(2) == 2 &&
+    factory.getLabel(1).equals("two")
+  );
 }
 
 (:test,:onPressComplication)
@@ -72,11 +74,13 @@ function testDataFieldComplicationMappings(logger as Test.Logger) as Boolean {
   var alarms = DataFieldInfo.getComplicationsTypeForField(Config.DATA_ALARMS);
   var unknown = DataFieldInfo.getComplicationsTypeForField(Config.DATA_SECONDS);
   logger.debug("Data field complication mapping checks");
-  return steps == Complications.COMPLICATION_TYPE_STEPS
-    && calories == Complications.COMPLICATION_TYPE_CALORIES
-    && bluetooth == Complications.COMPLICATION_TYPE_INVALID
-    && alarms == Complications.COMPLICATION_TYPE_INVALID
-    && unknown == null;
+  return (
+    steps == Complications.COMPLICATION_TYPE_STEPS &&
+    calories == Complications.COMPLICATION_TYPE_CALORIES &&
+    bluetooth == Complications.COMPLICATION_TYPE_INVALID &&
+    alarms == Complications.COMPLICATION_TYPE_INVALID &&
+    unknown == null
+  );
 }
 
 (:test)
@@ -95,7 +99,16 @@ function testSafeProgressNeverDividesByZero(logger as Test.Logger) as Boolean {
   var zeroGoal = safeProgress(50, 0);
   var negativeGoal = safeProgress(50, -10);
   var normalGoal = safeProgress(50, 100);
-  logger.debug("Safe progress values: null=" + nullGoal + " zero=" + zeroGoal + " negative=" + negativeGoal + " normal=" + normalGoal);
+  logger.debug(
+    "Safe progress values: null=" +
+      nullGoal +
+      " zero=" +
+      zeroGoal +
+      " negative=" +
+      negativeGoal +
+      " normal=" +
+      normalGoal
+  );
   return nullGoal == 0 && zeroGoal == 0 && negativeGoal == 0 && normalGoal == 0.5;
 }
 

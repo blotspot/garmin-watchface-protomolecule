@@ -19,12 +19,7 @@ module DataFieldInfo {
     var progress as Numeric;
     var reverse as Boolean;
 
-    function initialize(
-      _fieldType as FieldType,
-      _text as String?,
-      _progress as Numeric,
-      _reverse as Boolean
-    ) {
+    function initialize(_fieldType as FieldType, _text as String?, _progress as Numeric, _reverse as Boolean) {
       fieldType = _fieldType;
       text = _text;
       progress = _progress;
@@ -41,11 +36,7 @@ module DataFieldInfo {
       if (other == null || !(other instanceof DataFieldProperties)) {
         return false;
       }
-      if (
-        other.fieldType != fieldType ||
-        other.progress != progress ||
-        other.reverse != reverse
-      ) {
+      if (other.fieldType != fieldType || other.progress != progress || other.reverse != reverse) {
         return false;
       }
       if (text == null) {
@@ -57,67 +48,37 @@ module DataFieldInfo {
 
   function getInfoForField(fieldId as FieldId) as DataFieldProperties? {
     if (fieldId == Config.FIELD_NO_PROGRESS_1) {
-      return getInfoForType(
-        Properties.getValue("noProgressDataField1") as FieldType
-      );
+      return getInfoForType(Properties.getValue("noProgressDataField1") as FieldType);
     } else if (fieldId == Config.FIELD_NO_PROGRESS_2) {
-      return getInfoForType(
-        Properties.getValue("noProgressDataField2") as FieldType
-      );
+      return getInfoForType(Properties.getValue("noProgressDataField2") as FieldType);
     } else if (fieldId == Config.FIELD_NO_PROGRESS_3) {
-      return getInfoForType(
-        Properties.getValue("noProgressDataField3") as FieldType
-      );
+      return getInfoForType(Properties.getValue("noProgressDataField3") as FieldType);
     } else if (fieldId == Config.FIELD_ORBIT_OUTER) {
-      return getInfoForType(
-        Properties.getValue("outerOrbitDataField") as FieldType
-      );
+      return getInfoForType(Properties.getValue("outerOrbitDataField") as FieldType);
     } else if (fieldId == Config.FIELD_ORBIT_LEFT) {
-      return getInfoForType(
-        Properties.getValue("leftOrbitDataField") as FieldType
-      );
+      return getInfoForType(Properties.getValue("leftOrbitDataField") as FieldType);
     } else if (fieldId == Config.FIELD_ORBIT_RIGHT) {
-      return getInfoForType(
-        Properties.getValue("rightOrbitDataField") as FieldType
-      );
+      return getInfoForType(Properties.getValue("rightOrbitDataField") as FieldType);
     } else if (fieldId == Config.FIELD_CIRCLES_OUTER) {
       return getInfoForType(Properties.getValue("outerDataField") as FieldType);
     } else if (fieldId == Config.FIELD_CIRCLES_UPPER_1) {
-      return getInfoForType(
-        Properties.getValue("upperDataField1") as FieldType
-      );
+      return getInfoForType(Properties.getValue("upperDataField1") as FieldType);
     } else if (fieldId == Config.FIELD_CIRCLES_UPPER_2) {
-      return getInfoForType(
-        Properties.getValue("upperDataField2") as FieldType
-      );
+      return getInfoForType(Properties.getValue("upperDataField2") as FieldType);
     } else if (fieldId == Config.FIELD_CIRCLES_LOWER_1) {
-      return getInfoForType(
-        Properties.getValue("lowerDataField1") as FieldType
-      );
+      return getInfoForType(Properties.getValue("lowerDataField1") as FieldType);
     } else if (fieldId == Config.FIELD_CIRCLES_LOWER_2) {
-      return getInfoForType(
-        Properties.getValue("lowerDataField2") as FieldType
-      );
+      return getInfoForType(Properties.getValue("lowerDataField2") as FieldType);
     } else if (fieldId == Config.FIELD_SLEEP_LEFT) {
-      return getInfoForType(
-        Properties.getValue("sleepModeDataField1") as FieldType
-      );
+      return getInfoForType(Properties.getValue("sleepModeDataField1") as FieldType);
     } else if (fieldId == Config.FIELD_SLEEP_MIDDLE) {
-      return getInfoForType(
-        Properties.getValue("sleepModeDataField2") as FieldType
-      );
+      return getInfoForType(Properties.getValue("sleepModeDataField2") as FieldType);
     } else if (fieldId == Config.FIELD_SLEEP_RIGHT) {
-      return getInfoForType(
-        Properties.getValue("sleepModeDataField3") as FieldType
-      );
+      return getInfoForType(Properties.getValue("sleepModeDataField3") as FieldType);
     } else if (fieldId == Config.FIELD_SLEEP_UP) {
-      return getInfoForType(
-        Properties.getValue("sleepModeDataFieldUp") as FieldType
-      );
+      return getInfoForType(Properties.getValue("sleepModeDataFieldUp") as FieldType);
     } else if (fieldId == Config.FIELD_VOID_UP) {
-      return getInfoForType(
-        Properties.getValue("voidDataFieldUp") as FieldType
-      );
+      return getInfoForType(Properties.getValue("voidDataFieldUp") as FieldType);
     } else {
       return null;
     }
@@ -156,9 +117,7 @@ module DataFieldInfo {
   }
 
   (:onPressComplication)
-  function getComplicationsTypeForField(
-    fieldType as FieldType
-  ) as Toybox.Complications.Type? {
+  function getComplicationsTypeForField(fieldType as FieldType) as Toybox.Complications.Type? {
     switch (fieldType) {
       case Config.DATA_STEPS:
         return Toybox.Complications.COMPLICATION_TYPE_STEPS;
@@ -190,26 +149,14 @@ module DataFieldInfo {
   }
 
   //! status should be `null` when getting icons for settings
-  function getIconDrawableForType(
-    fieldType as FieldType,
-    status as Numeric?
-  ) as IconDrawable {
+  function getIconDrawableForType(fieldType as FieldType, status as Numeric?) as IconDrawable {
     var icon = null;
     if (fieldType == Config.DATA_HEART_RATE) {
-      icon = new IconDrawable(
-        fieldType,
-        status == null || status > 0 ? "p" : "P"
-      );
-    } else if (
-      fieldType == Config.DATA_CALORIES ||
-      fieldType == Config.DATA_ACTIVE_CALORIES
-    ) {
+      icon = new IconDrawable(fieldType, status == null || status > 0 ? "p" : "P");
+    } else if (fieldType == Config.DATA_CALORIES || fieldType == Config.DATA_ACTIVE_CALORIES) {
       icon = new IconDrawable(fieldType, "c");
     } else if (fieldType == Config.DATA_NOTIFICATION) {
-      icon = new IconDrawable(
-        fieldType,
-        status == null || status > 0 ? "n" : "N"
-      );
+      icon = new IconDrawable(fieldType, status == null || status > 0 ? "n" : "N");
     } else if (fieldType == Config.DATA_STEPS) {
       icon = new IconDrawable(fieldType, "s");
     } else if (fieldType == Config.DATA_FLOORS_UP) {
@@ -223,10 +170,7 @@ module DataFieldInfo {
       if (status != null && status >= 0.9) {
         iconText = "h";
       }
-      if (
-        status != null &&
-        status < Properties.getValue("batteryThreshold") / 100d
-      ) {
+      if (status != null && status < Properties.getValue("batteryThreshold") / 100d) {
         iconText = "k";
       }
       var stats = System.getSystemStats();
@@ -235,24 +179,15 @@ module DataFieldInfo {
       }
       icon = new IconDrawable(fieldType, iconText);
     } else if (fieldType == Config.DATA_BLUETOOTH) {
-      icon = new IconDrawable(
-        fieldType,
-        status == null || status > 0 ? "b" : "B"
-      );
+      icon = new IconDrawable(fieldType, status == null || status > 0 ? "b" : "B");
     } else if (fieldType == Config.DATA_ALARMS) {
-      icon = new IconDrawable(
-        fieldType,
-        status == null || status > 0 ? "a" : "A"
-      );
+      icon = new IconDrawable(fieldType, status == null || status > 0 ? "a" : "A");
     } else if (fieldType == Config.DATA_BODY_BATTERY) {
       var iconText = "o";
       if (Properties.getValue("dynamicBodyBattery")) {
         if (status != null && status <= 0.05) {
           iconText = "z";
-        } else if (
-          status != null &&
-          status < Properties.getValue("bodyBatteryThreshold") / 100d
-        ) {
+        } else if (status != null && status < Properties.getValue("bodyBatteryThreshold") / 100d) {
           iconText = "y";
         }
       }
@@ -272,21 +207,13 @@ module DataFieldInfo {
       heartRate = Activity.getActivityInfo().currentHeartRate;
     }
     if (heartRate == null && ActivityMonitor has :getHeartRateHistory) {
-      var hrHistory = ActivityMonitor.getHeartRateHistory(
-        new Time.Duration(60),
-        true
-      ).next(); // Try to get latest entry from the last minute
+      var hrHistory = ActivityMonitor.getHeartRateHistory(new Time.Duration(60), true).next(); // Try to get latest entry from the last minute
       if (hrHistory != null) {
         heartRate = hrHistory.heartRate;
       }
     }
     if (heartRate != null && heartRate != ActivityMonitor.INVALID_HR_SAMPLE) {
-      return new DataFieldProperties(
-        Config.DATA_HEART_RATE,
-        heartRate.format(Format.INT),
-        1,
-        false
-      );
+      return new DataFieldProperties(Config.DATA_HEART_RATE, heartRate.format(Format.INT), 1, false);
     }
 
     return new DataFieldProperties(Config.DATA_HEART_RATE, null, 0, false);
@@ -307,19 +234,8 @@ module DataFieldInfo {
 
   function getActiveCalorieInfo() as DataFieldProperties {
     var profile = UserProfile.getProfile();
-    if (
-      !hasCompleteActiveCalorieProfile(
-        profile.birthYear,
-        profile.height,
-        profile.weight
-      )
-    ) {
-      return new DataFieldProperties(
-        Config.DATA_ACTIVE_CALORIES,
-        null,
-        0,
-        false
-      );
+    if (!hasCompleteActiveCalorieProfile(profile.birthYear, profile.height, profile.weight)) {
+      return new DataFieldProperties(Config.DATA_ACTIVE_CALORIES, null, 0, false);
     }
     var activityInfo = ActivityMonitor.getInfo();
     var now = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
@@ -348,12 +264,7 @@ module DataFieldInfo {
     var notifications = System.getDeviceSettings().notificationCount;
 
     if (notifications > 0) {
-      return new DataFieldProperties(
-        Config.DATA_NOTIFICATION,
-        notifications.format(Format.INT),
-        1,
-        false
-      );
+      return new DataFieldProperties(Config.DATA_NOTIFICATION, notifications.format(Format.INT), 1, false);
     }
 
     return new DataFieldProperties(Config.DATA_NOTIFICATION, "0", 0, false);
@@ -363,26 +274,15 @@ module DataFieldInfo {
     var stats = System.getSystemStats();
     var current = stats.battery;
 
-    return new DataFieldProperties(
-      Config.DATA_BATTERY,
-      current.format("%2.0d"),
-      current / 100,
-      true
-    );
+    return new DataFieldProperties(Config.DATA_BATTERY, current.format("%2.0d"), current / 100, true);
   }
 
   function getStepInfo() as DataFieldProperties {
     var activityInfo = ActivityMonitor.getInfo();
-    var current =
-      activityInfo.steps != null ? activityInfo.steps.toDouble() : 0;
+    var current = activityInfo.steps != null ? activityInfo.steps.toDouble() : 0;
     var goal = activityInfo.stepGoal != null ? activityInfo.stepGoal : 10000;
 
-    return new DataFieldProperties(
-      Config.DATA_STEPS,
-      current.format(Format.INT),
-      current / goal,
-      false
-    );
+    return new DataFieldProperties(Config.DATA_STEPS, current.format(Format.INT), current / goal, false);
   }
 
   function getFloorsClimbedInfo() as DataFieldProperties {
@@ -395,12 +295,7 @@ module DataFieldInfo {
         goal = activityInfo.floorsClimbedGoal;
       }
     }
-    return new DataFieldProperties(
-      Config.DATA_FLOORS_UP,
-      current.format(Format.INT),
-      current / goal,
-      false
-    );
+    return new DataFieldProperties(Config.DATA_FLOORS_UP, current.format(Format.INT), current / goal, false);
   }
 
   function getFloorsDescentInfo() as DataFieldProperties {
@@ -414,12 +309,7 @@ module DataFieldInfo {
         goal = activityInfo.floorsClimbedGoal;
       }
     }
-    return new DataFieldProperties(
-      Config.DATA_FLOORS_DOWN,
-      current.format(Format.INT),
-      current / goal,
-      false
-    );
+    return new DataFieldProperties(Config.DATA_FLOORS_DOWN, current.format(Format.INT), current / goal, false);
   }
 
   function getActiveMinuteInfo() as DataFieldProperties {
@@ -450,12 +340,7 @@ module DataFieldInfo {
     var alarmCount = 0;
     alarmCount = System.getDeviceSettings().alarmCount;
     if (alarmCount > 0) {
-      return new DataFieldProperties(
-        Config.DATA_ALARMS,
-        alarmCount.format(Format.INT),
-        1,
-        false
-      );
+      return new DataFieldProperties(Config.DATA_ALARMS, alarmCount.format(Format.INT), 1, false);
     }
     return new DataFieldProperties(Config.DATA_ALARMS, "0", 0, false);
   }
@@ -508,22 +393,13 @@ module DataFieldInfo {
         stressLevel = activityInfo.stressScore.toDouble();
       }
     }
-    if (
-      stressLevel == null &&
-      Toybox has :SensorHistory &&
-      Toybox.SensorHistory has :getStressHistory
-    ) {
+    if (stressLevel == null && Toybox has :SensorHistory && Toybox.SensorHistory has :getStressHistory) {
       stressLevel = getLatestStressLevelFromSensorHistory();
     } else if (stressLevel == null) {
       return new DataFieldProperties(Config.DATA_STRESS_LEVEL, null, 0, true);
     }
 
-    return new DataFieldProperties(
-      Config.DATA_STRESS_LEVEL,
-      stressLevel.format(Format.INT),
-      stressLevel / 100.0,
-      true
-    );
+    return new DataFieldProperties(Config.DATA_STRESS_LEVEL, stressLevel.format(Format.INT), stressLevel / 100.0, true);
   }
 
   function getLatestStressLevelFromSensorHistory() as Number {

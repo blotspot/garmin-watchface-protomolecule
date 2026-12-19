@@ -103,10 +103,7 @@ function themeColor(sectionId as Config.Color) as ColorType {
       0xffff00, // SECONDARY_1
       0xffff00, // SECONDARY_2
     ];
-    return _COLORS[
-      (Properties.getValue("theme") as Config.Theme) * 3 /* MAX_COLOR_ID */ +
-        sectionId
-    ];
+    return _COLORS[(Properties.getValue("theme") as Config.Theme) * 3 /* MAX_COLOR_ID */ + sectionId];
   }
 }
 
@@ -123,20 +120,14 @@ function saveClearClip(dc) as Void {
 }
 
 function isPointInHitbox(
-  hitbox as
-    { :x as Numeric, :y as Numeric, :width as Numeric, :height as Numeric }?,
+  hitbox as { :x as Numeric, :y as Numeric, :width as Numeric, :height as Numeric }?,
   x as Number,
   y as Number
 ) as Boolean {
   if (hitbox == null) {
     return false;
   }
-  return (
-    x >= hitbox[:x] &&
-    x <= hitbox[:x] + hitbox[:width] &&
-    y >= hitbox[:y] &&
-    y <= hitbox[:y] + hitbox[:height]
-  );
+  return x >= hitbox[:x] && x <= hitbox[:x] + hitbox[:width] && y >= hitbox[:y] && y <= hitbox[:y] + hitbox[:height];
 }
 
 function getLayoutPriority(
@@ -157,11 +148,7 @@ function getLayoutPriority(
   return defaultLayout;
 }
 
-function hasCompleteActiveCalorieProfile(
-  birthYear as Number?,
-  height as Numeric?,
-  weight as Numeric?
-) as Boolean {
+function hasCompleteActiveCalorieProfile(birthYear as Number?, height as Numeric?, weight as Numeric?) as Boolean {
   return birthYear != null && height != null && weight != null;
 }
 
@@ -172,11 +159,7 @@ function safeProgress(current as Numeric, goal as Numeric?) as Numeric {
   return current.toDouble() / goal.toDouble();
 }
 
-function clamp(
-  value as Numeric,
-  minimum as Numeric,
-  maximum as Numeric
-) as Numeric {
+function clamp(value as Numeric, minimum as Numeric, maximum as Numeric) as Numeric {
   if (value < minimum) {
     return minimum;
   }

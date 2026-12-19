@@ -103,7 +103,12 @@ class RingDataField extends DataFieldDrawable {
 
   private function setClippingRegion(dc) {
     dc.setColor(getForeground(), Graphics.COLOR_TRANSPARENT);
-    dc.setClip(locX - (_radius + Settings.PEN_WIDTH), locY - (_radius + Settings.PEN_WIDTH), (_radius + Settings.PEN_WIDTH) * 2, (_radius + Settings.PEN_WIDTH) * 2);
+    dc.setClip(
+      locX - (_radius + Settings.PEN_WIDTH),
+      locY - (_radius + Settings.PEN_WIDTH),
+      (_radius + Settings.PEN_WIDTH) * 2,
+      (_radius + Settings.PEN_WIDTH) * 2
+    );
   }
 
   private function getForeground() as ColorType {

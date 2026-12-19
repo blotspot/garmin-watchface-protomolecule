@@ -51,7 +51,10 @@ class ComplicationsSettingsMenu extends WatchUi.Menu2 {
       if (compl.getType() == currentValue) {
         selection = items.size();
       }
-      if (compl.getType() != Complications.COMPLICATION_TYPE_INVALID && compl.getType() != Complications.COMPLICATION_TYPE_BATTERY) {
+      if (
+        compl.getType() != Complications.COMPLICATION_TYPE_INVALID &&
+        compl.getType() != Complications.COMPLICATION_TYPE_BATTERY
+      ) {
         items.add(new WatchUi.MenuItem(compl.longLabel, null, compl.getType(), null));
       }
       compl = iter.next();

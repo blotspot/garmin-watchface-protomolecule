@@ -6,7 +6,6 @@ import Config;
 
 class SecondaryDataField extends DataFieldDrawable {
   private var _offsetMod as Numeric;
-  private var _color as Number;
 
   function initialize(
     params as
@@ -21,7 +20,6 @@ class SecondaryDataField extends DataFieldDrawable {
         :position as Number,
         :x as Numeric,
         :y as Numeric,
-        :color as Config.Color,
         :drawWidth as Number,
         :drawHeight as Number,
       }
@@ -34,7 +32,6 @@ class SecondaryDataField extends DataFieldDrawable {
 
     var pos = params[:position];
     _offsetMod = pos == 2 ? 0 : pos == 1 ? 0.5 : 1;
-    _color = params.hasKey(:color) ? $.themeColor(params[:color]) : Graphics.COLOR_WHITE;
 
     if (self has :setHitbox && !Settings.useSleepTimeLayout() && !Settings.lowPowerMode) {
       setHitbox();
@@ -59,11 +56,15 @@ class SecondaryDataField extends DataFieldDrawable {
     if (mLastInfo.progress == 0) {
       dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
     } else {
-      dc.setColor(_color, Graphics.COLOR_TRANSPARENT);
+      dc.setColor(getForeground(), Graphics.COLOR_TRANSPARENT);
     }
 
     var offsetX = dim[0] * _offsetMod + Settings.PEN_WIDTH / 2d;
-    mLastInfo.icon.drawAt(dc, locX - offsetX + Settings.ICON_SIZE / 2d /* icon will be centered at x, so add half icon size */, locY);
+    mLastInfo.icon.drawAt(
+      dc,
+      locX - offsetX + Settings.ICON_SIZE / 2d /* icon will be centered at x, so add half icon size */,
+      locY
+    );
     if (mLastInfo.text != null) {
       dc.drawText(
         locX - offsetX + Settings.ICON_SIZE + Settings.PEN_WIDTH,
@@ -107,5 +108,15 @@ class SecondaryDataField extends DataFieldDrawable {
     var fieldWidth = textWidth + Settings.ICON_SIZE + Settings.PEN_WIDTH * 2;
     // NOTE: +1 makes me less nervous about the bounds on 218x218 size displays and that's a good thing
     return [fieldWidth, Settings.ICON_SIZE + Settings.PEN_WIDTH * 2 + 1];
+  }
+
+  private function getForeground() as ColorType {
+    switch (mFieldId) {
+      case Config.FIELD_VOID_UP:
+      case Config.FIELD_SLEEP_UP:
+        return $.themeColor(Config.COLOR_PRIMARY);
+      default:
+        return Graphics.COLOR_WHITE;
+    }
   }
 }

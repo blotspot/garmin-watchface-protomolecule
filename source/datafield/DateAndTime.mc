@@ -69,7 +69,9 @@ class DateAndTime extends WatchUi.Drawable {
     _secondsY = (0.49 * params[:drawHeight]).toNumber();
 
     _is12Hour = !System.getDeviceSettings().is24Hour;
-    _dateFont = Properties.getValue("useSystemFontForDate") ? Graphics.FONT_TINY : Settings.resource(Rez.Fonts.DateFont);
+    _dateFont = Properties.getValue("useSystemFontForDate")
+      ? Graphics.FONT_TINY
+      : Settings.resource(Rez.Fonts.DateFont);
     _showMeridiem = _is12Hour && (Properties.getValue("showMeridiemText") as Boolean);
 
     Months = [
@@ -87,7 +89,15 @@ class DateAndTime extends WatchUi.Drawable {
       Rez.Strings.DateMonth12,
     ];
 
-    DayOfWeek = [Rez.Strings.DateWeek1, Rez.Strings.DateWeek2, Rez.Strings.DateWeek3, Rez.Strings.DateWeek4, Rez.Strings.DateWeek5, Rez.Strings.DateWeek6, Rez.Strings.DateWeek7];
+    DayOfWeek = [
+      Rez.Strings.DateWeek1,
+      Rez.Strings.DateWeek2,
+      Rez.Strings.DateWeek3,
+      Rez.Strings.DateWeek4,
+      Rez.Strings.DateWeek5,
+      Rez.Strings.DateWeek6,
+      Rez.Strings.DateWeek7,
+    ];
 
     if (self has :setHitboxes && !Settings.useSleepTimeLayout() && !Settings.lowPowerMode) {
       setHitboxes(params);
@@ -113,9 +123,21 @@ class DateAndTime extends WatchUi.Drawable {
     var date = getDateLine(now);
     dc.drawText(_dateX, _dateY + offsetY, _dateFont, date, _dateJustify | Graphics.TEXT_JUSTIFY_VCENTER);
     // Hours
-    dc.drawText(_hoursX, _timeY + offsetY, Settings.resource(Rez.Fonts.HoursFont), hours, Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+    dc.drawText(
+      _hoursX,
+      _timeY + offsetY,
+      Settings.resource(Rez.Fonts.HoursFont),
+      hours,
+      Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER
+    );
     // Minutes
-    dc.drawText(_minutesX, _timeY + offsetY, Settings.resource(Rez.Fonts.MinutesFont), minutes, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+    dc.drawText(
+      _minutesX,
+      _timeY + offsetY,
+      Settings.resource(Rez.Fonts.MinutesFont),
+      minutes,
+      Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER
+    );
     // Meridiem / Seconds
     if (_showMeridiem || showSeconds) {
       if (_secondsHeight == null) {
@@ -146,7 +168,11 @@ class DateAndTime extends WatchUi.Drawable {
   }
 
   private function getDateLine(now as Gregorian.Info) as String {
-    return format("$1$ $2$ $3$", [Settings.resource(DayOfWeek[(now.day_of_week as Number) - 1]), now.day.format(Format.INT_ZERO), Settings.resource(Months[(now.month as Number) - 1])]);
+    return format("$1$ $2$ $3$", [
+      Settings.resource(DayOfWeek[(now.day_of_week as Number) - 1]),
+      now.day.format(Format.INT_ZERO),
+      Settings.resource(Months[(now.month as Number) - 1]),
+    ]);
   }
 
   private function getHours(now as Gregorian.Info) as String {
@@ -179,16 +205,40 @@ class DateAndTime extends WatchUi.Drawable {
     dc.setColor(Graphics.COLOR_RED, Graphics.COLOR_TRANSPARENT);
     dc.setPenWidth(1);
     if (_dateHitbox != null) {
-      dc.drawRoundedRectangle(_dateHitbox[:x], _dateHitbox[:y], _dateHitbox[:width], _dateHitbox[:height], Settings.ICON_SIZE * 0.5);
+      dc.drawRoundedRectangle(
+        _dateHitbox[:x],
+        _dateHitbox[:y],
+        _dateHitbox[:width],
+        _dateHitbox[:height],
+        Settings.ICON_SIZE * 0.5
+      );
     }
     if (_timeHitbox != null) {
-      dc.drawRoundedRectangle(_timeHitbox[:x], _timeHitbox[:y], _timeHitbox[:width], _timeHitbox[:height], Settings.ICON_SIZE * 0.5);
+      dc.drawRoundedRectangle(
+        _timeHitbox[:x],
+        _timeHitbox[:y],
+        _timeHitbox[:width],
+        _timeHitbox[:height],
+        Settings.ICON_SIZE * 0.5
+      );
     }
     if (_leftHitbox != null) {
-      dc.drawRoundedRectangle(_leftHitbox[:x], _leftHitbox[:y], _leftHitbox[:width], _leftHitbox[:height], Settings.ICON_SIZE * 0.5);
+      dc.drawRoundedRectangle(
+        _leftHitbox[:x],
+        _leftHitbox[:y],
+        _leftHitbox[:width],
+        _leftHitbox[:height],
+        Settings.ICON_SIZE * 0.5
+      );
     }
     if (_rightHitbox != null) {
-      dc.drawRoundedRectangle(_rightHitbox[:x], _rightHitbox[:y], _rightHitbox[:width], _rightHitbox[:height], Settings.ICON_SIZE * 0.5);
+      dc.drawRoundedRectangle(
+        _rightHitbox[:x],
+        _rightHitbox[:y],
+        _rightHitbox[:width],
+        _rightHitbox[:height],
+        Settings.ICON_SIZE * 0.5
+      );
     }
   }
 
@@ -205,7 +255,12 @@ class DateAndTime extends WatchUi.Drawable {
     var width = params[:drawWidth] * 0.4;
     var height = params[:drawHeight] * 0.12;
     // anchor the hitbox the same way the date text is anchored at _dateX
-    var offsetX = _dateJustify == Graphics.TEXT_JUSTIFY_RIGHT ? width : _dateJustify == Graphics.TEXT_JUSTIFY_CENTER ? width / 2 : 0;
+    var offsetX =
+      _dateJustify == Graphics.TEXT_JUSTIFY_RIGHT
+        ? width
+        : _dateJustify == Graphics.TEXT_JUSTIFY_CENTER
+          ? width / 2
+          : 0;
     return {
       :x => _dateX - offsetX,
       :y => _dateY - height / 2 + Settings.PEN_WIDTH,
@@ -251,7 +306,11 @@ class DateAndTime extends WatchUi.Drawable {
   }
 
   (:onPressComplication)
-  private function isInHitbox(hitbox as { :x as Numeric, :y as Numeric, :width as Numeric, :height as Numeric }?, x as Number, y as Number) as Boolean {
+  private function isInHitbox(
+    hitbox as { :x as Numeric, :y as Numeric, :width as Numeric, :height as Numeric }?,
+    x as Number,
+    y as Number
+  ) as Boolean {
     return isPointInHitbox(hitbox, x, y);
   }
 

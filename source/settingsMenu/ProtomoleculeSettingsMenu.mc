@@ -31,13 +31,7 @@ class ProtomoleculeSettingsMenu extends WatchUi.Menu2 {
         $.getLayoutString(Properties.getValue("layout") as Layout)
       )
     );
-    addItem(
-      $.menuItem(
-        "layoutSettings",
-        Settings.resource(Rez.Strings.SettingsLayoutSettingsTitle),
-        null
-      )
-    );
+    addItem($.menuItem("layoutSettings", Settings.resource(Rez.Strings.SettingsLayoutSettingsTitle), null));
     addItem(
       $.menuItem(
         "theme",
@@ -45,13 +39,7 @@ class ProtomoleculeSettingsMenu extends WatchUi.Menu2 {
         $.getThemeString(Properties.getValue("theme") as Theme)
       )
     );
-    addItem(
-      $.menuItem(
-        "timeSettings",
-        Settings.resource(Rez.Strings.SettingsTimeSettingsTitle),
-        null
-      )
-    );
+    addItem($.menuItem("timeSettings", Settings.resource(Rez.Strings.SettingsTimeSettingsTitle), null));
     if (self has :addActiveHeartRateMenuItem) {
       addActiveHeartRateMenuItem();
     }
@@ -166,54 +154,42 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       $.menuItem(
         "leftOrbitDataField",
         Settings.resource(Rez.Strings.ODSettingsLeftOrbitTitle),
-        $.getDataFieldString(
-          Properties.getValue("leftOrbitDataField") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("leftOrbitDataField") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "rightOrbitDataField",
         Settings.resource(Rez.Strings.ODSettingsRightOrbitTitle),
-        $.getDataFieldString(
-          Properties.getValue("rightOrbitDataField") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("rightOrbitDataField") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "outerOrbitDataField",
         Settings.resource(Rez.Strings.ODSettingsOuterOrbitTitle),
-        $.getDataFieldString(
-          Properties.getValue("outerOrbitDataField") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("outerOrbitDataField") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "noProgressDataField1",
         Settings.resource(Rez.Strings.SettingsSecondary1Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField1") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField1") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "noProgressDataField2",
         Settings.resource(Rez.Strings.SettingsSecondary2Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField2") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField2") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "noProgressDataField3",
         Settings.resource(Rez.Strings.SettingsSecondary3Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField3") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField3") as FieldType)
       )
     );
 
@@ -228,36 +204,28 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       $.menuItem(
         "upperDataField1",
         Settings.resource(Rez.Strings.ODSettingsUpper1Title),
-        $.getDataFieldString(
-          Properties.getValue("upperDataField1") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("upperDataField1") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "upperDataField2",
         Settings.resource(Rez.Strings.ODSettingsUpper2Title),
-        $.getDataFieldString(
-          Properties.getValue("upperDataField2") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("upperDataField2") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "lowerDataField1",
         Settings.resource(Rez.Strings.ODSettingsLower1Title),
-        $.getDataFieldString(
-          Properties.getValue("lowerDataField1") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("lowerDataField1") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "lowerDataField2",
         Settings.resource(Rez.Strings.ODSettingsLower2Title),
-        $.getDataFieldString(
-          Properties.getValue("lowerDataField2") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("lowerDataField2") as FieldType)
       )
     );
     menu.addItem(
@@ -271,27 +239,21 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       $.menuItem(
         "noProgressDataField1",
         Settings.resource(Rez.Strings.SettingsSecondary1Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField1") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField1") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "noProgressDataField2",
         Settings.resource(Rez.Strings.SettingsSecondary2Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField2") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField2") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "noProgressDataField3",
         Settings.resource(Rez.Strings.SettingsSecondary3Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField3") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField3") as FieldType)
       )
     );
 
@@ -334,45 +296,21 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
 
   (:onPressComplication)
   protected function addComplicationTimeSettings(menu) {
-    var dateSubLabel = Settings.getComplicationLongLabelFromProperty(
-      "dateComplicationTrigger"
-    );
-    var timeSubLabel = Settings.getComplicationLongLabelFromProperty(
-      "timeComplicationTrigger"
-    );
-    var leftSubLabel = Settings.getComplicationLongLabelFromProperty(
-      "leftComplicationTrigger"
-    );
-    var rightSubLabel = Settings.getComplicationLongLabelFromProperty(
-      "rightComplicationTrigger"
+    var dateSubLabel = Settings.getComplicationLongLabelFromProperty("dateComplicationTrigger");
+    var timeSubLabel = Settings.getComplicationLongLabelFromProperty("timeComplicationTrigger");
+    var leftSubLabel = Settings.getComplicationLongLabelFromProperty("leftComplicationTrigger");
+    var rightSubLabel = Settings.getComplicationLongLabelFromProperty("rightComplicationTrigger");
+    menu.addItem(
+      $.menuItem("dateComplicationTrigger", Settings.resource(Rez.Strings.ComplicationTriggerDate), dateSubLabel)
     );
     menu.addItem(
-      $.menuItem(
-        "dateComplicationTrigger",
-        Settings.resource(Rez.Strings.ComplicationTriggerDate),
-        dateSubLabel
-      )
+      $.menuItem("timeComplicationTrigger", Settings.resource(Rez.Strings.ComplicationTriggerTime), timeSubLabel)
     );
     menu.addItem(
-      $.menuItem(
-        "timeComplicationTrigger",
-        Settings.resource(Rez.Strings.ComplicationTriggerTime),
-        timeSubLabel
-      )
+      $.menuItem("leftComplicationTrigger", Settings.resource(Rez.Strings.ComplicationTriggerLeft), leftSubLabel)
     );
     menu.addItem(
-      $.menuItem(
-        "leftComplicationTrigger",
-        Settings.resource(Rez.Strings.ComplicationTriggerLeft),
-        leftSubLabel
-      )
-    );
-    menu.addItem(
-      $.menuItem(
-        "rightComplicationTrigger",
-        Settings.resource(Rez.Strings.ComplicationTriggerRight),
-        rightSubLabel
-      )
+      $.menuItem("rightComplicationTrigger", Settings.resource(Rez.Strings.ComplicationTriggerRight), rightSubLabel)
     );
   }
 
@@ -392,36 +330,28 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       $.menuItem(
         "sleepModeDataFieldUp",
         Settings.resource(Rez.Strings.ODSettingsSleepModeDFUpTitle),
-        $.getDataFieldString(
-          Properties.getValue("sleepModeDataFieldUp") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("sleepModeDataFieldUp") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "sleepModeDataField1",
         Settings.resource(Rez.Strings.SettingsSecondary1Title),
-        $.getDataFieldString(
-          Properties.getValue("sleepModeDataField1") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("sleepModeDataField1") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "sleepModeDataField2",
         Settings.resource(Rez.Strings.SettingsSecondary2Title),
-        $.getDataFieldString(
-          Properties.getValue("sleepModeDataField2") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("sleepModeDataField2") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "sleepModeDataField3",
         Settings.resource(Rez.Strings.SettingsSecondary3Title),
-        $.getDataFieldString(
-          Properties.getValue("sleepModeDataField3") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("sleepModeDataField3") as FieldType)
       )
     );
 
@@ -436,36 +366,28 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       $.menuItem(
         "voidDataFieldUp",
         Settings.resource(Rez.Strings.ODSettingsSleepModeDFUpTitle),
-        $.getDataFieldString(
-          Properties.getValue("voidDataFieldUp") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("voidDataFieldUp") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "noProgressDataField1",
         Settings.resource(Rez.Strings.SettingsSecondary1Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField1") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField1") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "noProgressDataField2",
         Settings.resource(Rez.Strings.SettingsSecondary2Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField2") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField2") as FieldType)
       )
     );
     menu.addItem(
       $.menuItem(
         "noProgressDataField3",
         Settings.resource(Rez.Strings.SettingsSecondary3Title),
-        $.getDataFieldString(
-          Properties.getValue("noProgressDataField3") as FieldType
-        )
+        $.getDataFieldString(Properties.getValue("noProgressDataField3") as FieldType)
       )
     );
 
@@ -475,9 +397,7 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
   (:onPressComplication)
   protected function pushComplicationsMenu(item as MenuItem) {
     WatchUi.pushView(
-      new ComplicationsSettingsMenu(
-        Properties.getValue(item.getId() as String)
-      ),
+      new ComplicationsSettingsMenu(Properties.getValue(item.getId() as String)),
       new ComplicationsMenuDelegate(item),
       WatchUi.SLIDE_LEFT
     );
@@ -546,11 +466,7 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
         {}
       );
     }
-    if (
-      "outerOrbitDataField".equals(id) ||
-      "leftOrbitDataField".equals(id) ||
-      "rightOrbitDataField".equals(id)
-    ) {
+    if ("outerOrbitDataField".equals(id) || "leftOrbitDataField".equals(id) || "rightOrbitDataField".equals(id)) {
       options.holder = new DataFieldFactory(
         [
           Config.DATA_NOTHING,
@@ -569,13 +485,7 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
     }
     if ("outerDataField".equals(id)) {
       options.holder = new DataFieldFactory(
-        [
-          Config.DATA_NOTHING,
-          Config.DATA_STEPS,
-          Config.DATA_BATTERY,
-          Config.DATA_CALORIES,
-          Config.DATA_BODY_BATTERY,
-        ],
+        [Config.DATA_NOTHING, Config.DATA_STEPS, Config.DATA_BATTERY, Config.DATA_CALORIES, Config.DATA_BODY_BATTERY],
         id,
         {}
       );
@@ -612,20 +522,11 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
     if ("bodyBatteryThreshold".equals(id)) {
       options.holder = new NumberFactory(10, 60, 5, id, { :suffix => "%" });
     }
-    WatchUi.pushView(
-      new OptionsMenu2(options.holder, item.getLabel()),
-      options,
-      WatchUi.SLIDE_LEFT
-    );
+    WatchUi.pushView(new OptionsMenu2(options.holder, item.getLabel()), options, WatchUi.SLIDE_LEFT);
   }
 }
 
-function toggleItem(
-  id as String,
-  label as String,
-  enabledSubLabel as String,
-  disabledSubLabel as String
-) {
+function toggleItem(id as String, label as String, enabledSubLabel as String, disabledSubLabel as String) {
   return new WatchUi.ToggleMenuItem(
     label,
     { :enabled => enabledSubLabel, :disabled => disabledSubLabel },
@@ -640,21 +541,12 @@ function menuItem(id as String, label as String, subLabel as String?) {
 }
 
 function getThemeString(themeId as Theme) {
-  var _theme = [
-    Rez.Strings.ThemeExpanse,
-    Rez.Strings.ThemeEarth,
-    Rez.Strings.ThemeMars,
-    Rez.Strings.ThemeBelt,
-  ];
+  var _theme = [Rez.Strings.ThemeExpanse, Rez.Strings.ThemeEarth, Rez.Strings.ThemeMars, Rez.Strings.ThemeBelt];
   return Settings.resource(_theme[themeId]);
 }
 
 function getLayoutString(layoutId as Layout) {
-  var _layout = [
-    Rez.Strings.LayoutOrbitItem,
-    Rez.Strings.LayoutCirclesItem,
-    Rez.Strings.LayoutVoidItem,
-  ];
+  var _layout = [Rez.Strings.LayoutOrbitItem, Rez.Strings.LayoutCirclesItem, Rez.Strings.LayoutVoidItem];
   return Settings.resource(_layout[layoutId]);
 }
 
