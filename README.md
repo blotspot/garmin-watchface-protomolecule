@@ -12,8 +12,8 @@ A Garmin smartwatch watchface with date, time, and numbers inspired by the "brok
 
 - **Orbit** has three progress indicators and three configurable readouts (six data fields total).
 - **Circles** has one outer progress ring and four smaller icon rings, plus three configurable readouts (eight data fields total).
-- **Void** has a reduced date-and-time display with up to four configurable readouts (four data fields total).
-- **Sleep layout** is optional. When enabled, it replaces the main layout with the Void layout during the sleep and wake times configured in the Garmin user profile. Both share the same four data fields.
+- **Void** has a reduced date-and-time display with one readout next to the date, plus three configurable readouts (four data fields total).
+- **Sleep layout** is optional. When enabled, it replaces the main layout during the sleep and wake times configured in the Garmin user profile. It looks like Void, but has its own four data fields.
 
 ### Data Fields
 
@@ -39,7 +39,7 @@ On touch-enabled devices with Connect IQ API 4.2.0 or later, long-press a data f
 - Left (long-press at the left side of the screen, next to the time)
 - Right (long-press at the right side of the screen, next to the time).
 
-NOTE: Press actions work in all three layouts, including Void. They are unavailable while the sleep layout replaces the main layout during sleep time, and in low-power mode.
+NOTE: Press actions work in all three layouts (Orbit, Circles and Void). They are unavailable in the sleep layout and low-power mode.
 
 ## Source Project
 

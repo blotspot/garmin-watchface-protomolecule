@@ -216,7 +216,7 @@
     </settingConfig>
   </setting>
   
-  <setting propertyKey="@Properties.voidDataFieldUp" title="@Strings.SettingsSleepModeDFUpTitle">
+  <setting propertyKey="@Properties.voidDataFieldUp" title="@Strings.SettingsVoidUpperTitle">
     <settingConfig type="list">
       <listEntry value="0">@Strings.NoDataField</listEntry>
       <listEntry value="2">@Strings.DataFieldBattery</listEntry>

@@ -65,6 +65,7 @@
   <string id="SettingsUpper2Title">[Cercles] Indicateur Supérieur Droit</string>
   <string id="SettingsLower1Title">[Cercles] Indicateur Inférieur Gauche</string>
   <string id="SettingsLower2Title">[Cercles] Indicateur Inférieur Droit</string>
+  <string id="SettingsVoidUpperTitle">[Vide] Indicateur Supérieur</string>
 
   <string id="ODSettingsOuterTitle">Indicateur Extérieur</string>
   <string id="ODSettingsUpper1Title">Indicateur Supérieur Gauche</string>

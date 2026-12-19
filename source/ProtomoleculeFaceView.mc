@@ -68,7 +68,7 @@ class ProtomoleculeFaceView extends WatchUi.WatchFace {
       _currentLayout = Rez.Layouts.BurnInProtectionLayout(dc);
     } else if (layoutPriority == Config.LAYOUT_SLEEP) {
       if (Log has :debug) {
-        Log.debug("set sleep layout (sleep time or user selected)");
+        Log.debug("set sleep time layout");
       }
       _lastSleepLayoutState = true;
       _currentLayout = Rez.Layouts.SleepLayout(dc);

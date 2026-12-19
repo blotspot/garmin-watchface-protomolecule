@@ -1,6 +1,8 @@
 <layout id="SleepLayout">
 	<drawable id="Background" class="Background"/>
   <drawable id="SleepDateAndTime" class="DateAndTime">
+    <param name="dateX">0.832</param>
+    <param name="dateJustify">Graphics.TEXT_JUSTIFY_RIGHT</param>
     <param name="drawHeight">dc.getHeight()</param>
     <param name="drawWidth">dc.getWidth()</param>
   </drawable>

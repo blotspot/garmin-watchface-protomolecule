@@ -113,7 +113,7 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       if (layout == Config.LAYOUT_ORBIT) {
         pushOrbitLayoutSettingsMenu();
       } else if (layout == Config.LAYOUT_VOID) {
-        pushVoidLayoutSettingsMenu(Rez.Strings.SettingsVoidLayoutGroupTitle);
+        pushVoidLayoutSettingsMenu();
       } else {
         pushCirclesLayoutSettingsMenu();
       }
@@ -123,10 +123,7 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
       return;
     } else if ("sleepLayoutSettings".equals(id)) {
       sleepLayoutMenuItem = item;
-      pushSleepLayoutSettingsMenu(
-        Rez.Strings.SettingsSleepLayoutSettingsTitle,
-        true
-      );
+      pushSleepLayoutSettingsMenu();
       return;
     }
     if (item instanceof ToggleMenuItem) {
@@ -379,21 +376,18 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
     );
   }
 
-  private function pushSleepLayoutSettingsMenu(
-    title as ResourceId,
-    withSleepTimeToggle as Boolean
-  ) {
-    var menu = new WatchUi.Menu2({ :title => Settings.resource(title) });
-    if (withSleepTimeToggle) {
-      menu.addItem(
-        $.toggleItem(
-          "sleepLayoutActive",
-          Settings.resource(Rez.Strings.ToggleMenuSleepTimeLayoutLabel),
-          Settings.resource(Rez.Strings.ToggleMenuEnabled),
-          Settings.resource(Rez.Strings.ToggleMenuDisabled)
-        )
-      );
-    }
+  private function pushSleepLayoutSettingsMenu() {
+    var menu = new WatchUi.Menu2({
+      :title => Settings.resource(Rez.Strings.SettingsSleepLayoutSettingsTitle),
+    });
+    menu.addItem(
+      $.toggleItem(
+        "sleepLayoutActive",
+        Settings.resource(Rez.Strings.ToggleMenuSleepTimeLayoutLabel),
+        Settings.resource(Rez.Strings.ToggleMenuEnabled),
+        Settings.resource(Rez.Strings.ToggleMenuDisabled)
+      )
+    );
     menu.addItem(
       $.menuItem(
         "sleepModeDataFieldUp",
@@ -434,8 +428,10 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
     WatchUi.pushView(menu, self, WatchUi.SLIDE_LEFT);
   }
 
-  private function pushVoidLayoutSettingsMenu(title as ResourceId) {
-    var menu = new WatchUi.Menu2({ :title => Settings.resource(title) });
+  private function pushVoidLayoutSettingsMenu() {
+    var menu = new WatchUi.Menu2({
+      :title => Settings.resource(Rez.Strings.SettingsVoidLayoutGroupTitle),
+    });
     menu.addItem(
       $.menuItem(
         "voidDataFieldUp",
