@@ -38,7 +38,7 @@ class OptionsMenu2Delegate extends WatchUi.Menu2InputDelegate {
   }
 }
 
-//! picking a built-in theme removes the custom color menu item from the view
+//! picking the custom theme opens the custom colors menu
 class ThemeOptionsMenu2Delegate extends OptionsMenu2Delegate {
   var _colorsMenu as Menu2;
   var _settingsDelegate as Menu2InputDelegate;
@@ -56,8 +56,7 @@ class ThemeOptionsMenu2Delegate extends OptionsMenu2Delegate {
   }
 }
 
-//! picking a custom color also switches to the custom theme,
-//! otherwise the choice would have no visible effect
+//! updates the color swatch of the parent item after picking a color
 class ColorOptionsMenu2Delegate extends OptionsMenu2Delegate {
   function initialize(parent as MenuItem) {
     OptionsMenu2Delegate.initialize(parent);

@@ -93,22 +93,6 @@ function themeColor(sectionId as Config.Color) as ColorType {
   return resolveThemeColor(theme, sectionId, customColor);
 }
 
-//! Copies the colors of an active built-in theme into the custom colors,
-//! so editing a custom color always starts from the colors on screen.
-//! Does nothing while the custom theme is active and only writes changed values.
-function syncCustomColorsWithTheme() as Void {
-  var theme = Properties.getValue("theme") as Config.Theme;
-  if (theme == Config.THEME_CUSTOM) {
-    return;
-  }
-  for (var i = 0; i < CUSTOM_COLOR_PROPERTIES.size(); i++) {
-    var color = resolveThemeColor(theme, i as Config.Color, null);
-    if (Properties.getValue(CUSTOM_COLOR_PROPERTIES[i]) != color) {
-      Properties.setValue(CUSTOM_COLOR_PROPERTIES[i], color);
-    }
-  }
-}
-
 //! @param customColor the user defined color, only used for THEME_CUSTOM
 //! falls back to the Expanse colors for a missing custom color or an unknown theme
 function resolveThemeColor(theme as Config.Theme, sectionId as Config.Color, customColor as Number?) as ColorType {

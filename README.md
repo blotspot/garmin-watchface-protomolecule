@@ -23,7 +23,7 @@ Orbit indicators can show an icon and value or an icon only. Configure the layou
 
 ### Appearance and Time
 
-- Choose the Expanse, UN (Earth), MCR (Mars), or Belt color theme, or create a Custom theme by picking the primary color and the two secondary colors from a palette of 17 colors. The custom colors start from the colors of the theme you chose last: choosing a built-in theme resets them to that theme's colors. On the watch, choosing a color under "Custom Colors" switches to the Custom theme.
+- Choose the Expanse, UN (Earth), MCR (Mars), or Belt color theme, or create a Custom theme by picking the primary color and the two secondary colors from a palette of 17 colors. On the watch, choosing the Custom theme opens the color selection.
 - The time follows the watch's 12- or 24-hour setting. Seconds are optional; AM/PM can be shown with 12-hour time.
 - Choose the custom date font or the watch's system font.
 - Set the daily calorie goal, the battery warning threshold, and the Body Battery icon behavior and threshold.

@@ -1,4 +1,3 @@
-import Toybox.Application.Properties;
 import Toybox.Lang;
 import Toybox.Test;
 
