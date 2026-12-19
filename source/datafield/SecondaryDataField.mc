@@ -98,6 +98,15 @@ class SecondaryDataField extends DataFieldDrawable {
     // clear with background color so we don't draw over existing text
     dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
     dc.clear();
+    if (self has :restoreBackgroundImage) {
+      restoreBackgroundImage(dc);
+    }
+  }
+
+  //! redraw the background image inside the clipping region of this field
+  (:backgroundImage)
+  protected function restoreBackgroundImage(dc) as Void {
+    $.drawBackgroundImage(dc);
   }
 
   private function getDimensions(dc) as Array<Numeric> {

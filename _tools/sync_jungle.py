@@ -113,21 +113,39 @@ def generated_lines(device_ids: list[str], specs: list[dict[str, Any]]) -> list[
             raise SyncError(f"Device {device_id} has invalid DisplayColors.") from error
 
         api = _api_version(device.get("APILevel"), device_id)
-        api_minimum = _compare_versions(api, (4, 2, 0))
+        complications = touch and _compare_versions(api, (4, 2, 0)) >= 0
+        # bitmaps live in the graphics pool instead of the app heap from API 4.0.0 on
+        background_image = _compare_versions(api, (4, 0, 0)) >= 0
         excluded: list[str] = []
-        if not touch or api_minimum < 0:
+        if not complications:
             excluded.append("onPressComplication")
         if colors > 64:
             excluded.append("mipDisplay")
+        if not background_image:
+            excluded.append("backgroundImage")
         if excluded:
             output.append(f"{device_id}.excludeAnnotations = {';'.join(excluded)}")
 
-        if touch and api_minimum >= 0:
+        # folders with translated strings, each has a -deu and -fre sibling
+        translated_folders: list[str] = []
+        display_folders: list[str] = []
+        if complications:
+            translated_folders.append("resources-complication")
+        if background_image:
+            translated_folders.append("resources-bgimage")
+            # the images use a different bitmap format per display type
+            display_folders.append(
+                "resources-bgimage-mip" if colors <= 64 else "resources-bgimage-amoled"
+            )
+        if translated_folders:
             output.extend(
                 [
-                    f"{device_id}.resourcePath = $({device_id}.resourcePath);resources-complication",
-                    f"{device_id}.lang.deu = $({device_id}.lang.deu);resources-complication-deu",
-                    f"{device_id}.lang.fre = $({device_id}.lang.fre);resources-complication-fre",
+                    f"{device_id}.resourcePath = $({device_id}.resourcePath);"
+                    + ";".join(translated_folders + display_folders),
+                    f"{device_id}.lang.deu = $({device_id}.lang.deu);"
+                    + ";".join(f"{folder}-deu" for folder in translated_folders),
+                    f"{device_id}.lang.fre = $({device_id}.lang.fre);"
+                    + ";".join(f"{folder}-fre" for folder in translated_folders),
                 ]
             )
 
@@ -150,7 +168,7 @@ def synchronize_text(
                 annotation
                 for annotation in line.partition("=")[2].strip().split(";")
                 if annotation
-                and annotation not in {"onPressComplication", "mipDisplay"}
+                and annotation not in {"onPressComplication", "mipDisplay", "backgroundImage"}
             ]
             if annotations:
                 line = "base.excludeAnnotations = " + ";".join(annotations)

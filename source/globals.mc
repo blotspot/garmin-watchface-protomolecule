@@ -123,6 +123,19 @@ function resolveThemeColor(theme as Config.Theme, sectionId as Config.Color, cus
   return _COLORS[theme * 3 /* MAX_COLOR_ID */ + sectionId];
 }
 
+//! @param customImage the theme whose image the user picked, only used for THEME_CUSTOM
+//! @return the built-in theme whose background image is shown,
+//!   falls back to Expanse for a missing custom image or an unknown theme
+function resolveBackgroundImage(theme as Config.Theme, customImage as Number?) as Config.Theme {
+  if (theme == Config.THEME_CUSTOM) {
+    theme = (customImage == null ? Config.THEME_EXPANSE : customImage) as Config.Theme;
+  }
+  if (theme < Config.THEME_EXPANSE || theme >= Config.THEME_CUSTOM) {
+    return Config.THEME_EXPANSE;
+  }
+  return theme;
+}
+
 function saveSetAntiAlias(dc, enabled as Boolean) as Void {
   if (Graphics.Dc has :setAntiAlias) {
     dc.setAntiAlias(enabled);

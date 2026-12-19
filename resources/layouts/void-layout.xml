@@ -1,5 +1,7 @@
 <layout id="VoidLayout">
-	<drawable id="Background" class="Background"/>
+  <drawable id="Background" class="Background">
+    <param name="showImage">true</param>
+  </drawable>
   <drawable id="DateAndTime" class="DateAndTime">
     <param name="dateX">0.832</param>
     <param name="dateJustify">Graphics.TEXT_JUSTIFY_RIGHT</param>

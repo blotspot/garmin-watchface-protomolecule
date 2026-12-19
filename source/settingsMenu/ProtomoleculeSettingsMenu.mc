@@ -19,6 +19,18 @@ class ProtomoleculeSettingsMenu extends WatchUi.Menu2 {
     );
   }
 
+  (:backgroundImage)
+  protected function addBackgroundImageMenuItem() {
+    addItem(
+      $.toggleItem(
+        "showBackgroundImage",
+        Settings.resource(Rez.Strings.SettingsBackgroundImageTitle),
+        Settings.resource(Rez.Strings.ToggleMenuEnabled),
+        Settings.resource(Rez.Strings.ToggleMenuDisabled)
+      )
+    );
+  }
+
   function initialize() {
     Menu2.initialize({
       :title => Settings.resource(Rez.Strings.SettingsMenuLabel),
@@ -34,6 +46,9 @@ class ProtomoleculeSettingsMenu extends WatchUi.Menu2 {
     var theme = Properties.getValue("theme") as Theme;
     addItem($.menuItem("layoutSettings", Settings.resource(Rez.Strings.SettingsLayoutSettingsTitle), null));
     addItem($.menuItem("theme", Settings.resource(Rez.Strings.SettingsThemeTitle), $.getThemeString(theme)));
+    if (self has :addBackgroundImageMenuItem) {
+      addBackgroundImageMenuItem();
+    }
     addItem($.menuItem("timeSettings", Settings.resource(Rez.Strings.SettingsTimeSettingsTitle), null));
     if (self has :addActiveHeartRateMenuItem) {
       addActiveHeartRateMenuItem();
@@ -277,8 +292,23 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
         )
       );
     }
+    if (self has :addCustomBackgroundImageMenuItem) {
+      addCustomBackgroundImageMenuItem(menu);
+    }
 
     return menu;
+  }
+
+  (:backgroundImage)
+  protected function addCustomBackgroundImageMenuItem(menu as WatchUi.Menu2) {
+    var image = $.resolveBackgroundImage(Config.THEME_CUSTOM, Properties.getValue("customBackgroundImage") as Number?);
+    menu.addItem(
+      $.menuItem(
+        "customBackgroundImage",
+        Settings.resource(Rez.Strings.ODSettingsCustomBackgroundImageTitle),
+        $.getThemeString(image)
+      )
+    );
   }
 
   private function pushTimeSettingsMenu() {
@@ -455,6 +485,19 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
         ],
         id,
         {}
+      );
+    }
+    if ("customBackgroundImage".equals(id)) {
+      // the image of each built-in theme, the values are the theme ids
+      options.holder = new FixedValuesFactory(
+        [
+          $.getThemeString(Config.THEME_EXPANSE),
+          $.getThemeString(Config.THEME_EARTH),
+          $.getThemeString(Config.THEME_MARS),
+          $.getThemeString(Config.THEME_BELT),
+        ],
+        id,
+        { :initialIndex => $.resolveBackgroundImage(Config.THEME_CUSTOM, Properties.getValue(id) as Number?) }
       );
     }
     if (

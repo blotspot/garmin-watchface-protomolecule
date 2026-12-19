@@ -24,6 +24,7 @@ Orbit indicators can show an icon and value or an icon only. Configure the layou
 ### Appearance and Time
 
 - Choose the Expanse, UN (Earth), MCR (Mars), or Belt color theme, or create a Custom theme by picking the primary color and the two secondary colors from a palette of 17 colors. On the watch, choosing the Custom theme opens the color selection.
+- On devices with API 4.0.0 or later, show a dimmed background image for the theme (off by default). The Custom theme can use the image of any built-in theme. Low-power, always-on and sleep screens stay black.
 - The time follows the watch's 12- or 24-hour setting. Seconds are optional; AM/PM can be shown with 12-hour time.
 - Choose the custom date font or the watch's system font.
 - Set the daily calorie goal, the battery warning threshold, and the Body Battery icon behavior and threshold.
@@ -61,15 +62,27 @@ python _tools/sync_jungle.py --check
 
 Do not edit the generated device configuration block by hand; regenerate it with the script.
 
+### Background Images
+
+The theme background images in `resources-bgimage/images` are generated from the source art in `_assets` (not part of the repository). The script fits each emblem into the screen and dims it to a single color of the 64 color MIP palette:
+
+```sh
+python _tools/make_backgrounds.py
+```
+
+Requires ImageMagick 7. When you change a dim color, also change the matching palette in `resources-bgimage-mip/drawables/drawables.xml`. MIP devices store the images with that two color palette, AMOLED devices as compressed PNG (`resources-bgimage-amoled`).
+
 ### Monkey C Unit-Test Device Coverage
 
-Run the Monkey C unit tests against these Connect IQ Simulator targets to cover the device-specific `:onPressComplication` and `:mipDisplay` annotations:
+Run the Monkey C unit tests against these Connect IQ Simulator targets to cover the device-specific `:onPressComplication`, `:mipDisplay` and `:backgroundImage` annotations:
 
 - `fenix7` (fēnix 7): both annotations enabled (touch, API 5.2, 64 display colors).
 - `epix2pro42mm` (epix Pro Gen 2 42mm): `:onPressComplication` enabled and `:mipDisplay` excluded (touch, API 5.2, 65,536 display colors).
 - `fr255` (Forerunner 255): `:onPressComplication` excluded for no touch and `:mipDisplay` enabled (API 5.2, 64 display colors).
-- `vivoactive3` (vívoactive 3): `:onPressComplication` excluded for API 3.1 and `:mipDisplay` enabled (touch, 64 display colors).
-- `d2air` (D2 Air): both annotations excluded (`:onPressComplication` for API 3.2 and `:mipDisplay` for 65,536 display colors).
+- `vivoactive3` (vívoactive 3): `:onPressComplication` and `:backgroundImage` excluded for API 3.1 and `:mipDisplay` enabled (touch, 64 display colors).
+- `d2air` (D2 Air): all three annotations excluded (`:onPressComplication` and `:backgroundImage` for API 3.2 and `:mipDisplay` for 65,536 display colors).
+
+`:backgroundImage` is enabled on every device with API 4.0.0 or later.
 
 ### Attributions
 

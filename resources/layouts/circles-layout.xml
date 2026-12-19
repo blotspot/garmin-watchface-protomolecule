@@ -1,5 +1,7 @@
 <layout id="CirclesLayout">
-	<drawable id="Background" class="Background"/>
+  <drawable id="Background" class="Background">
+    <param name="showImage">true</param>
+  </drawable>
   <drawable id="DateAndTime" class="DateAndTime">
     <param name="dateX">0.5</param>
     <param name="dateJustify">Graphics.TEXT_JUSTIFY_CENTER</param>

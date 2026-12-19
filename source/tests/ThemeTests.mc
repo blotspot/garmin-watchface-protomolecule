@@ -82,3 +82,34 @@ function testColorStringForColorOutsidePalette(logger as Test.Logger) as Boolean
   logger.debug("Unknown color shows hex code");
   return ColorPalette.getColorString(0x123456).equals("#123456") && ColorPalette.getColorString(null).equals("");
 }
+
+(:test)
+function testBackgroundImageFollowsBuiltInTheme(logger as Test.Logger) as Boolean {
+  logger.debug("Built-in themes show their own background image");
+  return (
+    resolveBackgroundImage(Config.THEME_EXPANSE, null) == Config.THEME_EXPANSE &&
+    resolveBackgroundImage(Config.THEME_EARTH, null) == Config.THEME_EARTH &&
+    resolveBackgroundImage(Config.THEME_MARS, Config.THEME_BELT) == Config.THEME_MARS &&
+    resolveBackgroundImage(Config.THEME_BELT, Config.THEME_EARTH) == Config.THEME_BELT
+  );
+}
+
+(:test)
+function testCustomThemeUsesCustomBackgroundImage(logger as Test.Logger) as Boolean {
+  logger.debug("Custom theme shows the picked background image");
+  return (
+    resolveBackgroundImage(Config.THEME_CUSTOM, Config.THEME_EARTH) == Config.THEME_EARTH &&
+    resolveBackgroundImage(Config.THEME_CUSTOM, Config.THEME_BELT) == Config.THEME_BELT
+  );
+}
+
+(:test)
+function testBackgroundImageFallsBackToExpanse(logger as Test.Logger) as Boolean {
+  logger.debug("Missing or unknown background image falls back to Expanse");
+  return (
+    resolveBackgroundImage(Config.THEME_CUSTOM, null) == Config.THEME_EXPANSE &&
+    resolveBackgroundImage(Config.THEME_CUSTOM, Config.THEME_CUSTOM) == Config.THEME_EXPANSE &&
+    resolveBackgroundImage(Config.THEME_CUSTOM, -1) == Config.THEME_EXPANSE &&
+    resolveBackgroundImage(99 as Config.Theme, null) == Config.THEME_EXPANSE
+  );
+}

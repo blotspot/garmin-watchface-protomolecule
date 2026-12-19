@@ -1,0 +1,6 @@
+<properties>
+  <!-- off by default, so an update keeps the familiar black look -->
+  <property id="showBackgroundImage" type="boolean">false</property>
+  <!-- image of the custom theme, values are the built-in Config.Theme ids -->
+  <property id="customBackgroundImage" type="number">0</property>
+</properties>
