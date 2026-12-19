@@ -44,39 +44,13 @@ NOTE: Press actions work in all three layouts (Orbit, Circles and Void). They ar
 
 ## Source Project
 
-The watchface is written in Monkey C and built with the Garmin Connect IQ SDK. Device products are listed in `manifest.xml`; `monkey.jungle` contains device-specific resource and feature settings.
-
-### Device Configuration
-
-After changing the products in `manifest.xml`, synchronize the generated device settings in `monkey.jungle` using the latest Garmin device specs release:
-
-```sh
-python _tools/sync_jungle.py
-```
-
-The script downloads [`garmin_devices.json`](https://github.com/blotspot/garmin-device-specs/releases/latest) by default. For offline use, pass `--specs-file path/to/garmin_devices.json`. To check for drift without changing files, run:
-
-```sh
-python _tools/sync_jungle.py --check
-```
-
-Do not edit the generated device configuration block by hand; regenerate it with the script.
-
-### Background Images
-
-The theme background images in `resources-bgimage/images` are generated from the source art in `_assets` (not part of the repository). The script fits each emblem into the screen and dims it to a single color of the 64 color MIP palette:
-
-```sh
-python _tools/make_backgrounds.py
-```
-
-Requires ImageMagick 7. When you change a dim color, also change the matching palette in `resources-bgimage-mip/drawables/drawables.xml`. MIP devices store the images with that two color palette, AMOLED devices as compressed PNG (`resources-bgimage-amoled`).
+The watchface is written in Monkey C and built with the Garmin Connect IQ SDK. Device products are listed in `manifest.xml`; `monkey.jungle` contains device-specific resource and feature settings; its device configuration block is generated, so don't edit it by hand.
 
 ### Monkey C Unit-Test Device Coverage
 
 Run the Monkey C unit tests against these Connect IQ Simulator targets to cover the device-specific `:onPressComplication`, `:mipDisplay` and `:backgroundImage` annotations:
 
-- `fenix7` (fēnix 7): both annotations enabled (touch, API 5.2, 64 display colors).
+- `fenix7` (fēnix 7): all three annotations enabled (touch, API 5.2, 64 display colors).
 - `epix2pro42mm` (epix Pro Gen 2 42mm): `:onPressComplication` enabled and `:mipDisplay` excluded (touch, API 5.2, 65,536 display colors).
 - `fr255` (Forerunner 255): `:onPressComplication` excluded for no touch and `:mipDisplay` enabled (API 5.2, 64 display colors).
 - `vivoactive3` (vívoactive 3): `:onPressComplication` and `:backgroundImage` excluded for API 3.1 and `:mipDisplay` enabled (touch, 64 display colors).
