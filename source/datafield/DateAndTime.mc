@@ -13,7 +13,6 @@ class DateAndTime extends WatchUi.Drawable {
   private var _dateX as Number;
   private var _dateY as Number;
   private var _dateJustify as Number; // horizontal text justification of the date line
-  private var _dateFont as WatchUi.Resource;
 
   private var _timeY as Number;
   private var _hoursX as Number;
@@ -69,9 +68,6 @@ class DateAndTime extends WatchUi.Drawable {
     _secondsY = (0.49 * params[:drawHeight]).toNumber();
 
     _is12Hour = !System.getDeviceSettings().is24Hour;
-    _dateFont = Properties.getValue("useSystemFontForDate")
-      ? Graphics.FONT_TINY
-      : Settings.resource(Rez.Fonts.DateFont);
     _showMeridiem = _is12Hour && (Properties.getValue("showMeridiemText") as Boolean);
 
     Months = [
@@ -121,7 +117,8 @@ class DateAndTime extends WatchUi.Drawable {
     dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
     // Date
     var date = getDateLine(now);
-    dc.drawText(_dateX, _dateY + offsetY, _dateFont, date, _dateJustify | Graphics.TEXT_JUSTIFY_VCENTER);
+    var font = Properties.getValue("useSystemFontForDate") ? Graphics.FONT_TINY : Settings.resource(Rez.Fonts.DateFont);
+    dc.drawText(_dateX, _dateY + offsetY, font, date, _dateJustify | Graphics.TEXT_JUSTIFY_VCENTER);
     // Hours
     dc.drawText(
       _hoursX,
