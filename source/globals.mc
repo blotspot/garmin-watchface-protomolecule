@@ -181,6 +181,12 @@ function hasCompleteActiveCalorieProfile(birthYear as Number?, height as Numeric
   return birthYear != null && height != null && weight != null;
 }
 
+//! device APIs may return null for counters (e.g. no data yet after a reset)
+function valueOrZero(value as Numeric?) as Numeric {
+  return value != null ? value : 0;
+}
+
+//! goals can be null or 0 on real devices (ERA: "Invalid Value" on steps / floors goals of 0)
 function safeProgress(current as Numeric, goal as Numeric?) as Numeric {
   if (goal == null || goal <= 0) {
     return 0;

@@ -113,6 +113,36 @@ function testSafeProgressNeverDividesByZero(logger as Test.Logger) as Boolean {
 }
 
 (:test)
+function testValueOrZeroReplacesNull(logger as Test.Logger) as Boolean {
+  var nullValue = valueOrZero(null);
+  var zero = valueOrZero(0);
+  var number = valueOrZero(42);
+  var float = valueOrZero(1.5);
+  logger.debug("Value or zero: null=" + nullValue + " zero=" + zero + " number=" + number + " float=" + float);
+  return nullValue == 0 && zero == 0 && number == 42 && float == 1.5;
+}
+
+(:test)
+function testProgressWithMissingDeviceValues(logger as Test.Logger) as Boolean {
+  // ERA (v1.0.22): steps / floors goals of 0 crashed with "Invalid Value"
+  var zeroStepGoal = safeProgress(valueOrZero(1234).toDouble(), 0);
+  var nullCountZeroGoal = safeProgress(valueOrZero(null).toDouble(), 0);
+  var nullCountNullGoal = safeProgress(valueOrZero(null).toDouble(), null);
+  var nullCountValidGoal = safeProgress(valueOrZero(null).toDouble(), 10);
+  logger.debug(
+    "Progress with missing values: zeroGoal=" +
+      zeroStepGoal +
+      " nullCountZeroGoal=" +
+      nullCountZeroGoal +
+      " nullCountNullGoal=" +
+      nullCountNullGoal +
+      " nullCountValidGoal=" +
+      nullCountValidGoal
+  );
+  return zeroStepGoal == 0 && nullCountZeroGoal == 0 && nullCountNullGoal == 0 && nullCountValidGoal == 0;
+}
+
+(:test)
 function testNumberFactoryBoundsAndAlignment(logger as Test.Logger) as Boolean {
   var factory = new NumberFactory(50, 90, 10, "testNumberFactoryBounds", { :initialIndex => 0 });
   var below = factory.getIndex(10);

@@ -207,9 +207,16 @@ module DataFieldInfo {
       heartRate = Activity.getActivityInfo().currentHeartRate;
     }
     if (heartRate == null && ActivityMonitor has :getHeartRateHistory) {
-      var hrHistory = ActivityMonitor.getHeartRateHistory(new Time.Duration(60), true).next(); // Try to get latest entry from the last minute
-      if (hrHistory != null) {
-        heartRate = hrHistory.heartRate;
+      // throws on some older devices (ERA: fenix 5 Plus, vivoactive 3)
+      try {
+        var hrHistory = ActivityMonitor.getHeartRateHistory(new Time.Duration(60), true).next(); // Try to get latest entry from the last minute
+        if (hrHistory != null) {
+          heartRate = hrHistory.heartRate;
+        }
+      } catch (e) {
+        if (Log has :debug) {
+          Log.debug("Could not read heart rate history. Error: " + e.getErrorMessage());
+        }
       }
     }
     if (heartRate != null && heartRate != ActivityMonitor.INVALID_HR_SAMPLE) {
@@ -221,7 +228,7 @@ module DataFieldInfo {
 
   function getCalorieInfo() as DataFieldProperties {
     var activityInfo = ActivityMonitor.getInfo();
-    var current = activityInfo.calories.toDouble();
+    var current = valueOrZero(activityInfo.calories).toDouble();
     var goal = Properties.getValue("caloriesGoal") as Numeric?;
 
     return new DataFieldProperties(
@@ -249,7 +256,7 @@ module DataFieldInfo {
     }
     var resting = genderFactor - ageFactor + heightFactor + weightFactor;
     var relResting = Math.round(((now.hour * 60 + now.min) * resting) / 1440);
-    var active = activityInfo.calories.toDouble() - relResting;
+    var active = valueOrZero(activityInfo.calories).toDouble() - relResting;
     var goal = Properties.getValue("caloriesGoal") as Numeric?;
 
     return new DataFieldProperties(
@@ -261,7 +268,7 @@ module DataFieldInfo {
   }
 
   function getNotificationInfo() as DataFieldProperties {
-    var notifications = System.getDeviceSettings().notificationCount;
+    var notifications = valueOrZero(System.getDeviceSettings().notificationCount);
 
     if (notifications > 0) {
       return new DataFieldProperties(Config.DATA_NOTIFICATION, notifications.format(Format.INT), 1, false);
@@ -279,10 +286,10 @@ module DataFieldInfo {
 
   function getStepInfo() as DataFieldProperties {
     var activityInfo = ActivityMonitor.getInfo();
-    var current = activityInfo.steps != null ? activityInfo.steps.toDouble() : 0;
+    var current = valueOrZero(activityInfo.steps).toDouble();
     var goal = activityInfo.stepGoal != null ? activityInfo.stepGoal : 10000;
 
-    return new DataFieldProperties(Config.DATA_STEPS, current.format(Format.INT), current / goal, false);
+    return new DataFieldProperties(Config.DATA_STEPS, current.format(Format.INT), safeProgress(current, goal), false);
   }
 
   function getFloorsClimbedInfo() as DataFieldProperties {
@@ -290,12 +297,17 @@ module DataFieldInfo {
     var goal = 10;
     if (ActivityMonitor.Info has :floorsClimbed) {
       var activityInfo = ActivityMonitor.getInfo();
-      current = activityInfo.floorsClimbed.toDouble();
+      current = valueOrZero(activityInfo.floorsClimbed).toDouble();
       if (ActivityMonitor.Info has :floorsClimbedGoal) {
         goal = activityInfo.floorsClimbedGoal;
       }
     }
-    return new DataFieldProperties(Config.DATA_FLOORS_UP, current.format(Format.INT), current / goal, false);
+    return new DataFieldProperties(
+      Config.DATA_FLOORS_UP,
+      current.format(Format.INT),
+      safeProgress(current, goal),
+      false
+    );
   }
 
   function getFloorsDescentInfo() as DataFieldProperties {
@@ -304,25 +316,33 @@ module DataFieldInfo {
 
     if (ActivityMonitor.Info has :floorsDescended) {
       var activityInfo = ActivityMonitor.getInfo();
-      current = activityInfo.floorsDescended.toDouble();
+      current = valueOrZero(activityInfo.floorsDescended).toDouble();
       if (ActivityMonitor.Info has :floorsClimbedGoal) {
         goal = activityInfo.floorsClimbedGoal;
       }
     }
-    return new DataFieldProperties(Config.DATA_FLOORS_DOWN, current.format(Format.INT), current / goal, false);
+    return new DataFieldProperties(
+      Config.DATA_FLOORS_DOWN,
+      current.format(Format.INT),
+      safeProgress(current, goal),
+      false
+    );
   }
 
   function getActiveMinuteInfo() as DataFieldProperties {
     if (ActivityMonitor.Info has :activeMinutesWeek) {
       var activityInfo = ActivityMonitor.getInfo();
-      var current = activityInfo.activeMinutesWeek.total.toDouble();
+      var activeMinutesWeek = activityInfo.activeMinutesWeek;
+      if (activeMinutesWeek != null) {
+        var current = valueOrZero(activeMinutesWeek.total).toDouble();
 
-      return new DataFieldProperties(
-        Config.DATA_ACTIVE_MINUTES,
-        current.format(Format.INT),
-        current / activityInfo.activeMinutesWeekGoal,
-        false
-      );
+        return new DataFieldProperties(
+          Config.DATA_ACTIVE_MINUTES,
+          current.format(Format.INT),
+          safeProgress(current, activityInfo.activeMinutesWeekGoal),
+          false
+        );
+      }
     }
 
     return new DataFieldProperties(Config.DATA_ACTIVE_MINUTES, null, 0, false);
@@ -338,7 +358,7 @@ module DataFieldInfo {
 
   function getAlarmsInfo() as DataFieldProperties {
     var alarmCount = 0;
-    alarmCount = System.getDeviceSettings().alarmCount;
+    alarmCount = valueOrZero(System.getDeviceSettings().alarmCount);
     if (alarmCount > 0) {
       return new DataFieldProperties(Config.DATA_ALARMS, alarmCount.format(Format.INT), 1, false);
     }
@@ -395,14 +415,16 @@ module DataFieldInfo {
     }
     if (stressLevel == null && Toybox has :SensorHistory && Toybox.SensorHistory has :getStressHistory) {
       stressLevel = getLatestStressLevelFromSensorHistory();
-    } else if (stressLevel == null) {
+    }
+    if (stressLevel == null) {
       return new DataFieldProperties(Config.DATA_STRESS_LEVEL, null, 0, true);
     }
 
     return new DataFieldProperties(Config.DATA_STRESS_LEVEL, stressLevel.format(Format.INT), stressLevel / 100.0, true);
   }
 
-  function getLatestStressLevelFromSensorHistory() as Number {
+  //! `null` if the latest sample has no data (invalid sample)
+  function getLatestStressLevelFromSensorHistory() as Numeric? {
     var iter = SensorHistory.getStressHistory({ :period => 1 });
     var stressLevel = iter.next();
     if (stressLevel != null) {
