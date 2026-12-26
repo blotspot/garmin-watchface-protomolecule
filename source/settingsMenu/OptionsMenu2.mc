@@ -80,14 +80,17 @@ class ComplicationsSettingsMenu extends WatchUi.Menu2 {
     var selection = 0;
     var items = [];
     while (compl != null) {
-      if (compl.getType() == currentValue) {
-        selection = items.size();
-      }
+      // labels can be null, but a MenuItem requires one (ERA: fenix 7 Pro)
+      var label = Settings.getComplicationLabel(compl);
       if (
+        label != null &&
         compl.getType() != Complications.COMPLICATION_TYPE_INVALID &&
         compl.getType() != Complications.COMPLICATION_TYPE_BATTERY
       ) {
-        items.add(new WatchUi.MenuItem(compl.longLabel, null, compl.getType(), null));
+        if (compl.getType() == currentValue) {
+          selection = items.size();
+        }
+        items.add(new WatchUi.MenuItem(label, null, compl.getType(), null));
       }
       compl = iter.next();
     }

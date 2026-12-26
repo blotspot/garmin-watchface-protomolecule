@@ -3,7 +3,6 @@ import Toybox.Application.Properties;
 import Toybox.Lang;
 import Toybox.System;
 import Toybox.Time;
-import Toybox.Complications;
 import Toybox.UserProfile;
 import Toybox.WatchUi;
 
@@ -80,11 +79,11 @@ module Settings {
   }
 
   (:onPressComplication)
-  function getComplicationIdFromProperty(property as String) as Complications.Id? {
+  function getComplicationIdFromProperty(property as String) as Toybox.Complications.Id? {
     var type = Properties.getValue(property) as Number;
     try {
       if (type > 0) {
-        return new Complications.Id(type as Complications.Type);
+        return new Toybox.Complications.Id(type as Toybox.Complications.Type);
       }
     } catch (e) {
       if (Log has :debug) {
@@ -97,10 +96,26 @@ module Settings {
   (:onPressComplication)
   function getComplicationLongLabelFromProperty(property as String) as String? {
     var id = getComplicationIdFromProperty(property);
-    if (id != null) {
-      return Complications.getComplication(id).longLabel;
+    try {
+      if (id != null) {
+        var compl = Toybox.Complications.getComplication(id);
+        return getComplicationLabel(compl);
+      }
+    } catch (e) {
+      if (Log has :debug) {
+        Log.debug("can not load complication from property '" + property + "'. Error: " + e.getErrorMessage());
+      }
     }
     return null;
+  }
+
+  (:onPressComplication)
+  function getComplicationLabel(compl as Toybox.Complications.Complication?) as String? {
+    if (compl == null) {
+      return null;
+    } else {
+      return compl.longLabel != null ? compl.longLabel : compl.shortLabel;
+    }
   }
 
   var _resLookup as Array<ResourceId>?;
