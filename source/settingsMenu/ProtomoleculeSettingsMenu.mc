@@ -347,10 +347,10 @@ class ProtomoleculeSettingsDelegate extends WatchUi.Menu2InputDelegate {
 
   (:onPressComplication)
   protected function addComplicationTimeSettings(menu) {
-    var dateSubLabel = Settings.getComplicationLongLabelFromProperty("dateComplicationTrigger");
-    var timeSubLabel = Settings.getComplicationLongLabelFromProperty("timeComplicationTrigger");
-    var leftSubLabel = Settings.getComplicationLongLabelFromProperty("leftComplicationTrigger");
-    var rightSubLabel = Settings.getComplicationLongLabelFromProperty("rightComplicationTrigger");
+    var dateSubLabel = Settings.getComplicationLabelFromProperty("dateComplicationTrigger");
+    var timeSubLabel = Settings.getComplicationLabelFromProperty("timeComplicationTrigger");
+    var leftSubLabel = Settings.getComplicationLabelFromProperty("leftComplicationTrigger");
+    var rightSubLabel = Settings.getComplicationLabelFromProperty("rightComplicationTrigger");
     menu.addItem(
       $.menuItem("dateComplicationTrigger", Settings.resource(Rez.Strings.ComplicationTriggerDate), dateSubLabel)
     );

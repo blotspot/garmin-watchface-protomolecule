@@ -94,7 +94,7 @@ module Settings {
   }
 
   (:onPressComplication)
-  function getComplicationLongLabelFromProperty(property as String) as String? {
+  function getComplicationLabelFromProperty(property as String) as String? {
     var id = getComplicationIdFromProperty(property);
     try {
       if (id != null) {

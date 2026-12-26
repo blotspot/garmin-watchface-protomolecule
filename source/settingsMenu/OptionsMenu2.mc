@@ -113,8 +113,9 @@ class ComplicationsMenuDelegate extends WatchUi.Menu2InputDelegate {
   function onSelect(item as WatchUi.MenuItem) {
     try {
       var compType = item.getId() as Complications.Type;
+      var compl = Complications.getComplication(new Complications.Id(compType));
       Properties.setValue(_parent.getId() as String, compType);
-      _parent.setSubLabel(Complications.getComplication(new Complications.Id(compType)).longLabel);
+      _parent.setSubLabel(Settings.getComplicationLabel(compl));
       WatchUi.popView(WatchUi.SLIDE_IMMEDIATE);
     } catch (error) {
       if (Log has :debug) {

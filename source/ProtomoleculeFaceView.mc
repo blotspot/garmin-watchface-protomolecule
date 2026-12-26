@@ -238,7 +238,7 @@ class ProtomoleculeFaceViewDelegate extends WatchUi.WatchFaceDelegate {
   private function startGlance(complicationId) {
     try {
       var c = Complications.getComplication(complicationId);
-      Log.debug("Clicked complication: " + c.longLabel);
+      Log.debug("Clicked complication: " + Settings.getComplicationLabel(c));
     } catch (e) {
       Log.debug("Eror on " + complicationId);
     }
